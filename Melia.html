@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Melia</title>
+<meta name="claude:search" content="Melia — персональний хаб розробника: новини, програми, ігри та адони для Blender, сторінка про автора і добровільна підтримка розробки. Темний неонований дизайн з фіолетовими акцентами, схожий на сторінку портфоліо.">
+<meta name="theme-color" content="#0b0d12">
+<meta name="theme-color" content="#0b0d12">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#121620;--line:#252d3b;--line2:#343d4d;--text:#edf1f7;--muted:#8d98aa;--accent:#8b7cff;--accent2:#6c5ce7;--green:#49c99a;--eyebrow:#a99fff;--glow:#252044;--btn:#202838;--btnh:#293248;--card1:#151b27;--card2:#111620;--inner:#0c1018;--innerline:#222a38;--soft:#b8c1d0;--header:#0d1018dd;--box:#141a25;--red:#ff7272;--namel:72%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{color-scheme:light;--bg:#d6d9e2;--panel:#e2e4ec;--line:#c0c5d3;--line2:#a9afc0;--text:#1b202c;--muted:#475064;--eyebrow:#4d3db8;--glow:#c8c3e4;--btn:#e2e4ec;--btnh:#d5d3ee;--card1:#e4e6ed;--card2:#dfe1e9;--inner:#d7dae3;--innerline:#c5cad7;--soft:#30384a;--header:#d9dce5ee;--box:#e2e4ec;--red:#a8201a;--namel:30%}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% -10%,var(--glow) 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,"Segoe UI",system-ui,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--btn);color:var(--text);border-radius:10px;padding:9px 13px;transition:.18s}
+button:hover{border-color:#8175f5;background:var(--btnh)}
+button.primary,.tabs button.on{background:var(--accent2);border-color:var(--accent2);color:#fff;font-weight:650}
+button.primary:hover,.tabs button.on:hover{background:#7a6cf0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;min-height:76px;display:flex;align-items:center;gap:10px;padding:0 clamp(18px,5vw,72px);background:var(--header);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left;font-weight:750;font-size:18px;letter-spacing:.2px;line-height:1.3}
+.brand .name{border:0;background:none;padding:0;text-align:left}
+.brand .acct{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;padding:0;font-size:11px;font-weight:600;line-height:1.1;letter-spacing:.2px;color:var(--muted)}
+.brand .acct:hover,.brand .acct.on{color:var(--text)}
+.acct:hover .logo,.acct.on .logo{outline:2px solid var(--accent);outline-offset:2px}
+.logo{font-size:18px;flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:900;color:#fff;box-shadow:0 5px 20px #2fbf8055}
+.logo,.logo:hover{background:linear-gradient(135deg,#43d692,#117a52)}
+:root[data-theme="light"] .logo{background:linear-gradient(135deg,#46996f,#25654b);box-shadow:none}
+:root[data-theme="light"] .card{box-shadow:0 6px 16px #0000000f}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.7px;text-transform:uppercase}
+nav{display:flex;gap:9px}
+.nav-left{margin-left:12px;padding-left:20px;border-left:1px solid var(--line)}
+.nav-right{margin-left:auto}
+nav button.on{border-color:var(--accent);color:var(--eyebrow)}
+main{max-width:1180px;margin:0 auto;padding:46px 24px 80px}
+.view{display:none}.view.on{display:block}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.eyebrow{color:var(--eyebrow);text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:750}
+h1{font-size:clamp(27px,4vw,38px);line-height:1.15;margin:8px 0}
+.intro p{color:var(--muted);margin:0;max-width:650px}
+.intro .primary{margin-top:18px}
+.stats{display:flex;gap:9px;flex-wrap:wrap}
+.stat{background:var(--panel);border:1px solid var(--line);padding:8px 12px;border-radius:10px;color:var(--muted);font-size:12px;white-space:nowrap}
+.stat b{color:var(--text);font-size:15px;margin-left:5px}
+h2{font-size:21px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:16px}
+.card{background:linear-gradient(155deg,var(--card1),var(--card2));border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0;box-shadow:0 10px 30px #0002;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
+.card h3{margin:0;font-size:17px}
+.card small{color:var(--muted);font-size:11px;margin-top:-9px}
+.grid .card p{flex:1;margin:0;background:var(--inner);border:1px solid var(--innerline);border-radius:10px;padding:12px;color:var(--soft);white-space:pre-wrap}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.tabs:empty{display:none}
+.tag{display:inline-block;align-self:flex-start;font-size:12px;padding:3px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);color:var(--eyebrow)}
+.empty{grid-column:1/-1;border:1px dashed var(--line2);border-radius:16px;text-align:center;padding:65px 20px;color:var(--muted)}
+.empty strong{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+.dev{max-width:620px;margin:0 auto;padding:32px 24px;display:block;text-align:center}
+.avatar{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;overflow:hidden;box-shadow:0 0 0 1px var(--accent),0 10px 40px #7160e766}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.modal{position:fixed;inset:0;background:#05070bd9;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.on{display:flex}
+.box{background:var(--box);border:1px solid var(--line2);border-radius:17px;padding:23px;max-width:420px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 25px 80px #0009}
+.box h2{margin:0 0 6px}.box p{color:var(--muted);margin:0}
+.num{background:var(--inner);border:1px solid var(--innerline);border-radius:10px;padding:14px;margin:18px 0;text-align:center;font:700 18px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1px}
+.actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.online{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--muted);box-shadow:0 10px 30px #0004}
+.online b{color:var(--text)}
+.online i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.online.live i{background:var(--green);box-shadow:0 0 0 3px #49c99a40;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.online.live i{animation:none}}
+[hidden]{display:none!important}
+button:disabled{opacity:.5;cursor:default}
+input,textarea{width:100%;font-family:inherit;font-size:16px;line-height:1.4;color:var(--text);background:var(--inner);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}
+.auth{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.auth .card{padding:23px;gap:14px}.auth h2{margin:0}.auth p{margin:0;color:var(--muted)}
+#forms{display:flex;flex-direction:column;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;color:var(--soft)}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);cursor:pointer}
+.check input{width:16px;height:16px;accent-color:var(--accent2)}
+.auth .link{align-self:flex-start;border:0;background:none;padding:2px 0;color:var(--red);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.auth .link:hover{background:none}
+.err{color:var(--red);font-size:13px;text-align:center}.err:empty{display:none}
+.notice{border:1px dashed var(--line2);border-radius:12px;padding:12px;color:var(--muted);font-size:13px;text-align:center}
+body[data-view="chat"] main{max-width:860px;padding-top:20px;padding-bottom:20px}
+body[data-view="chat"] .online{display:none}
+.chatbox{display:flex;flex-direction:column;height:calc(100vh - 117px);height:calc(100dvh - 117px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:320px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px #0002}
+.chat-head{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);line-height:1.3}
+.chat-head small{display:block;color:var(--muted);font-size:12px}
+.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:4px;border-radius:999px;background:var(--red);color:white;font-size:11px;font-weight:700}
+.profile-empty{margin:0;padding:14px;background:var(--inner);border:1px solid var(--innerline);border-radius:10px;color:var(--muted);font-size:14px}
+.game-controls{display:flex;flex-direction:column;gap:10px;min-width:0}
+.game-controls h3{margin:0}
+.player-add{display:flex;gap:8px}.player-add input{min-width:0}.player-add button{flex:none}
+.player-list{display:flex;flex-direction:column;gap:7px;max-height:220px;overflow:auto}
+.player-chip{display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--inner);border:1px solid var(--innerline);border-radius:9px}
+.player-link{width:100%;color:var(--text);text-align:left;cursor:pointer}.player-link:hover{border-color:var(--accent2)}
+.game-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}.game-heading h2{margin:8px 0}.game-heading p{margin:0 0 10px}
+.player-chip .who{flex:1;min-width:0;overflow-wrap:anywhere}
+.player-chip button{padding:4px 8px}
+.game-result{position:absolute;bottom:13px;left:12px;right:12px;text-align:center;color:var(--soft);font-weight:650;min-height:24px}
+.game-actions{display:flex;gap:8px;flex-wrap:wrap}.game-actions button{flex:1}
+.msgs{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:14px;background:radial-gradient(ellipse at 85% 0,var(--glow) 0,transparent 55%),var(--bg)}
+.msgs>*{flex:none}
+.msgs .empty{margin:auto;padding:24px}
+.day{align-self:center;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 11px;margin:6px 0}
+.msg-row{display:flex;align-items:flex-end;gap:8px}
+.msg-row.me{justify-content:flex-end}
+.bubble{min-width:0;max-width:min(82%,540px);background:var(--btn);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:7px 12px;overflow-wrap:anywhere}
+.msg-row.me .bubble{background:var(--accent2);border-color:var(--accent2);color:#fff;border-radius:14px 14px 4px 14px}
+.bubble b{display:block;font-size:13px;color:hsl(var(--h) 65% var(--namel))}
+.bubble .author-link{display:block;border:0;background:transparent;padding:0;color:hsl(var(--h) 65% var(--namel));font-size:13px;font-weight:700;text-align:left}
+.bubble span{white-space:pre-wrap}
+.bubble time{float:right;font-size:11px;opacity:.7;margin:5px 0 0 10px}
+.ava{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;overflow:hidden;color:#fff;font-weight:700;font-size:15px}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+.ava.big{width:88px;height:88px;font-size:36px;align-self:center}
+.me-top{position:relative;display:flex;align-items:center;justify-content:space-between}
+#gear{padding:6px 9px;line-height:1.2}
+#gearMenu{position:absolute;right:0;top:calc(100% + 6px);z-index:3;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--box);border:1px solid var(--line2);border-radius:12px;box-shadow:0 12px 32px #0007}
+#gearMenu button{font-size:13px;padding:7px 12px;text-align:left}
+#person .box{display:flex;flex-direction:column;gap:12px;text-align:center;overflow-wrap:anywhere}
+button.ava{border:0;padding:0;cursor:pointer}button.ava:hover{outline:2px solid var(--accent);outline-offset:2px}
+.panel{text-align:left}
+.panel.notice{text-align:center}
+.panel h3{margin:16px 0 8px;font-size:14px}
+.search{display:flex;gap:8px}.search input{min-width:0}.search button{flex:none;white-space:nowrap}
+.people{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.people p{font-size:13px;margin:0}
+.people-hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+.people-hero p{color:var(--muted);margin:0;max-width:600px}
+.people-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px;padding:12px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(155deg,var(--card1),var(--card2));box-shadow:0 10px 30px #0002}
+.people-search{flex:1 1 100%;display:flex;gap:10px;margin:0}.people-search .field{position:relative;flex:1;min-width:0}.people-search button{flex:none;padding:0 22px;border-radius:12px}
+.people-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.people-search input{width:100%;padding:11px 14px 11px 42px;border-radius:12px;background:var(--inner);border:1px solid var(--innerline)}
+.people-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:16px}
+.pcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 14px 16px;text-align:center;background:linear-gradient(155deg,var(--card1),var(--card2));border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #0002;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;overflow:hidden}
+.pcard:before{content:"";position:absolute;inset:0 0 auto;height:64px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 22%,transparent),transparent);pointer-events:none}
+.pcard:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 16px 38px #0004}
+.pcard .ava{position:relative;width:84px;height:84px;font-size:30px;box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--accent),0 8px 22px #7160e755}
+.pcard .pname{position:relative;margin-top:8px;font-weight:700;font-size:16px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard .pstate{min-height:20px;font-size:12px;color:var(--muted)}
+.pcard .pstate.ok{color:var(--green)}
+.pcard .pactions{position:relative;display:flex;gap:8px;width:100%;margin-top:6px}
+.pcard .pactions button{flex:1;font-size:13px;padding:7px 6px}
+.people-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:12px;padding:46px 16px;border:1px dashed var(--line2);border-radius:16px;color:var(--muted);text-align:center}
+.people-empty p{margin:0}
+@media(max-width:760px){.people-hero{flex-direction:column;align-items:flex-start}.people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pcard{padding:18px 10px 12px}.pcard .ava{width:68px;height:68px}.pcard .pactions{flex-direction:column}}
+.emoji-btn{flex:none;font-size:20px;line-height:1;padding:0 12px;background:var(--btn)}
+.wall{display:flex;flex-direction:column;gap:12px;min-width:0}
+.wall h3{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.wall-form{display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--inner);border:1px solid var(--innerline);border-radius:14px}
+.wall-form textarea{resize:vertical;min-height:58px;max-height:220px;background:var(--bg)}
+.wall-bar{display:flex;align-items:center;gap:8px}
+.wall-bar .emoji-btn{height:38px;padding:0 10px}
+.wall-bar .count{flex:1;text-align:right;font-size:12px;color:var(--muted)}
+.wall-bar .primary{height:38px}
+.wall-list{display:flex;flex-direction:column;gap:10px}
+.post{display:flex;flex-direction:column;gap:8px;padding:13px 14px;background:linear-gradient(155deg,var(--card1),var(--card2));border:1px solid var(--line);border-radius:14px}
+.post-head{display:flex;align-items:center;gap:10px;min-width:0}
+.post-head .who{min-width:0;border:0;background:none;padding:0;font-weight:650;color:var(--text);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.post-head .who:hover{background:none;color:var(--eyebrow)}
+.post-head time{display:block;font-size:12px;color:var(--muted)}
+.post-head .del{margin-left:auto;border:0;background:none;color:var(--muted);padding:4px 8px}
+.post-head .del:hover{background:none;color:var(--red)}
+.post-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.emoji-pop{position:fixed;z-index:50;display:flex;flex-direction:column;width:min(320px,calc(100vw - 16px));background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:0 14px 40px #000a;overflow:hidden}
+.emoji-tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.emoji-tabs button{flex:none;border:0;border-radius:0;background:none;padding:8px 11px;font-size:18px}
+.emoji-tabs button.on{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:8px;max-height:220px;overflow-y:auto}
+.emoji-grid button{border:0;background:none;font-size:22px;line-height:1;padding:5px 0;border-radius:8px}
+.emoji-grid button:hover{background:var(--btnh)}
+.emoji-cap{padding:6px 10px 0;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.person{display:flex;align-items:center;gap:10px;background:var(--inner);border:1px solid var(--innerline);border-radius:10px;padding:8px 10px}
+.person .who{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left;border:0;background:transparent;padding:6px;color:var(--text)}
+.person button{flex:none;font-size:13px;padding:6px 10px}
+@media (max-width:360px){.auth .card{padding:16px}}
+.me-photo{position:relative;align-self:center;width:96px;height:96px;border-radius:50%;cursor:pointer}
+.me-photo .ava.big{width:96px;height:96px}
+.me-photo .over{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;padding:8px;background:#000a;color:#fff;font-size:13px;font-weight:650;line-height:1.25;opacity:0;transition:.18s}
+.me-photo:hover .over,.me-photo:focus-within .over{opacity:1}
+.me-photo input{position:absolute;inset:0;opacity:0;padding:0;border-radius:50%;cursor:pointer}
+@media (hover:none){.me-photo .over{inset:auto -14px -6px;border-radius:999px;padding:3px 6px;font-size:11px;opacity:1;background:#000c}}
+.picker{display:flex;flex-direction:column;align-items:center;gap:10px}
+.picker-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.picker-actions .link{align-self:center}
+.upload{position:relative;cursor:pointer;border:1px solid var(--line);background:var(--btn);border-radius:10px;padding:8px 13px;font-size:14px}
+.upload:hover,.upload:focus-within{border-color:#8175f5}
+.upload input{position:absolute;inset:0;opacity:0;width:100%;padding:0;cursor:pointer}
+#swatches{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+.auth .swatch,.auth .swatch:hover{border:0;width:28px;height:28px;border-radius:50%;padding:0}
+.swatch[aria-pressed="true"]{outline:2px solid var(--text);outline-offset:2px}
+button.danger{color:var(--red)}button.danger:hover{border-color:var(--red)}
+.composer{display:flex;align-items:flex-end;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.composer textarea{resize:none;max-height:120px}
+.composer button{flex:none;height:44px;min-width:48px}
+.locked{align-items:center;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:14px;text-align:center}
+.chatbox .err{padding:0 10px 8px}
+@media (max-width:1000px){.ct{display:none}.nav-left{margin-left:4px;padding-left:12px}}
+@media (max-width:760px){
+header{flex-wrap:wrap;gap:6px;row-gap:4px;padding:9px 10px}
+nav{display:contents}
+.brand{order:1;gap:8px;font-size:16px}.brand small{display:none}
+.logo{width:34px;height:34px;border-radius:10px}
+#th{order:2;margin-left:auto}
+nav .primary{order:3}
+header::after{content:"";order:4;flex-basis:100%}
+nav button[data-v]{order:5;flex:1 1 0;font-size:13px;padding:7px 2px}
+nav button.primary,#th{padding:7px 11px}
+main{padding:30px 15px 70px}
+.intro{display:block}.stats{margin-top:18px}
+body[data-view="chat"] main{padding:10px}
+.chatbox{height:calc(100vh - 135px);height:calc(100dvh - 135px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+/* ===== Профіль у стилі старого ВК ===== */
+.auth.wide{max-width:900px}
+#profile{padding:20px}
+.vk{display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start;text-align:left}
+.vk-side{display:flex;flex-direction:column;min-width:0}
+.vk .me-photo{align-self:stretch;width:100%;max-width:230px;height:auto;aspect-ratio:1;border-radius:12px;box-shadow:0 0 0 1px var(--line2)}
+.vk .me-photo .ava.big{width:100%;height:100%;border-radius:12px;font-size:80px}
+.vk .me-photo .over,.vk .me-photo input{border-radius:12px}
+:is(#meTabs,#personTabs){display:flex;flex-direction:column;gap:2px;margin:14px 0}
+:is(#meTabs,#personTabs)>button{width:100%;border:0;background:none;text-align:left;border-radius:8px;padding:8px 10px;color:var(--soft)}
+:is(#meTabs,#personTabs)>button:hover{background:var(--btnh)}
+:is(#meTabs,#personTabs)>button.on{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--eyebrow);font-weight:650}
+.vk-side .person-actions{display:flex;flex-direction:column;gap:8px;margin:14px 0 0}
+.mini{border-top:1px solid var(--line);padding-top:12px}
+.mini h3{margin:0 0 10px;font-size:14px}.mini h3 span{color:var(--muted);font-weight:500}
+.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini-grid .f{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;border:0;background:none;padding:0;font-size:11px;color:var(--soft)}
+.mini-grid .f:hover{background:none;color:var(--text)}
+.mini-grid .f .ava{width:100%;height:auto;aspect-ratio:1;border-radius:10px;font-size:20px}
+.mini-grid .f .n{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vk-main{min-width:0;display:flex;flex-direction:column;gap:14px}
+.vk-main .me-top{align-items:flex-start;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.me-title{min-width:0;overflow-wrap:anywhere}
+.me-title h2{margin:0 0 2px;font-size:24px}
+.status{font-size:13px;color:var(--green);display:inline-flex;align-items:center;gap:5px}.status.off{color:var(--muted)}.status .devicon{font-size:15px;line-height:1}
+.info h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.info .row{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--innerline);overflow-wrap:anywhere}
+.info .k{flex:none;width:90px;color:var(--muted)}
+.info .v{min-width:0}
+@media (max-width:760px){
+.vk{grid-template-columns:1fr;gap:16px}
+.vk-side,.vk-main{display:contents}
+.vk .me-photo{order:1}.vk .me-top{order:2}:is(#meTabs,#personTabs){order:3}.vk .panel,.vk-main>.err{order:4}.mini{order:5}.vk .wall{order:4}.vk .person-actions{order:1;width:min(100%,280px);align-self:center;margin:0}
+.vk .me-photo{align-self:center;max-width:200px}
+:is(#meTabs,#personTabs){flex-direction:row;flex-wrap:wrap;margin:0}
+:is(#meTabs,#personTabs)>button{width:auto;border:1px solid var(--line);background:var(--btn)}
+.mini{border-top:0;padding-top:0}
+.mini-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* чати: займають рівно екран, поле вводу й кнопки завжди видно */
+html{background:var(--bg);color:var(--text)}
+body[data-view="chat"],body[data-view="dm"]{height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;display:flex;flex-direction:column;overflow:hidden}
+body[data-view="chat"] header,body[data-view="dm"] header{flex:none;position:relative;top:0}
+body[data-view="chat"] main,body[data-view="dm"] main{flex:1;min-height:0;width:100%;max-width:860px;padding:14px 16px;display:flex;flex-direction:column}
+body[data-view="chat"] #chat,body[data-view="dm"] #dm{flex:1;min-height:0;flex-direction:column}
+body[data-view="chat"] .chatbox,body[data-view="dm"] .chatbox{flex:1;height:auto;min-height:0}
+body[data-view="dm"] .online{display:none}
+.bubble,.msgs .empty,.composer textarea{color:var(--text)}
+.msg-row.me .bubble{color:#fff}
+textarea::placeholder,input::placeholder{color:var(--muted);opacity:1}
+html{background:var(--bg)}
+textarea::placeholder,input::placeholder{color:var(--muted);opacity:1}
+.bubble,.bubble span{color:var(--text)}
+.msg-row.me .bubble,.msg-row.me .bubble span{color:#fff}
+body[data-view="chat"],body[data-view="dm"]{height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;display:flex;flex-direction:column;overflow:hidden}
+body[data-view="chat"] header,body[data-view="dm"] header{flex:none;position:relative;top:0}
+body[data-view="chat"] main,body[data-view="dm"] main{flex:1;min-height:0;width:100%;max-width:860px;padding:14px 16px;display:flex;flex-direction:column}
+body[data-view="chat"] #chat,body[data-view="dm"] #dm{flex:1;min-height:0;display:flex;flex-direction:column}
+body[data-view="chat"] .chatbox,body[data-view="dm"] .chatbox{flex:1;height:auto;min-height:0}
+body[data-view="dm"] .online{display:none}
+#srvDown{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:center;gap:12px;padding:calc(9px + env(safe-area-inset-top,0px)) 16px 9px;background:#f5b942;color:#2b2008;font-size:14px;line-height:1.35;text-align:left;box-shadow:0 6px 24px #0006}
+#srvDown[hidden]{display:none}
+#srvDown>span{font-size:22px;line-height:1}
+#srvDown b{display:block;font-size:15px}
+body.down{padding-top:var(--bar,0px)}
+body.down header{top:var(--bar,0px)}
+.editable{cursor:text;border-radius:8px;transition:background .15s}
+.editable:hover,.editable:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent);outline:none}
+.editable:hover::after,.editable:focus-visible::after{content:"✎ Редагувати";margin-left:10px;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:#ff5a6a;vertical-align:middle;white-space:nowrap}
+@media(hover:none){.editable::after{content:"✎ Редагувати";margin-left:10px;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:#ff5a6a;vertical-align:middle;white-space:nowrap}}
+.bio{margin-top:10px;max-width:640px}
+.bio-k{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:3px}
+.bio-t{white-space:pre-wrap;overflow-wrap:anywhere}
+.bio-t.blank{color:var(--muted);font-style:italic}
+.bio.editable{position:relative;padding:6px 8px;margin:8px -8px 0}
+.bio.editable:hover::after,.bio.editable:focus-visible::after{position:absolute;top:6px;right:8px;margin:0}
+@media(hover:none){.bio.editable::after{position:absolute;top:6px;right:8px;margin:0}}
+.edit-wrap{display:flex;flex-direction:column;gap:4px;margin:2px 0;width:min(560px,100%);min-width:min(420px,78vw)}
+.edit-field{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--accent);border-radius:10px;padding:8px 10px;font:inherit}
+.edit-name{font-size:20px;font-weight:700}
+textarea.edit-field{resize:vertical;min-height:72px}
+.edit-note{font-size:12px;color:var(--muted);min-height:16px}
+.edit-note.ok{color:var(--green)}.edit-note.bad{color:#ff5a6a}
+.clip-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;background:var(--btn);color:var(--text)}
+.clip-btn svg{display:block}
+.wall-bar .clip-btn{height:38px;padding:0 10px}
+.attach-bar{flex:none;padding:8px 10px 0;border-top:1px solid var(--line)}
+.attach-bar[hidden]{display:none}
+.wall-form .attach-bar{padding:0;border:0}
+.attach-chip{position:relative;display:flex;align-items:center;gap:8px;padding:8px 10px 10px;background:var(--inner);border:1px solid var(--innerline);border-radius:12px;font-size:13px;overflow:hidden}
+.attach-chip .ic{flex:none;font-size:18px;line-height:1}
+.attach-chip .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attach-chip .sz{flex:none;color:var(--muted)}
+.attach-chip .x{flex:none;height:auto;min-width:0;border:0;background:none;color:var(--muted);padding:2px 6px}
+.attach-chip .x:hover{background:none;color:var(--red)}
+.attach-chip .prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);transition:width .15s}
+.attach-chip.done .prog{background:var(--green)}
+.attach-chip.bad{border-color:#ff5a6a}.attach-chip.bad .sz{color:#ff5a6a}
+.att{display:block;max-width:100%;margin:0 0 6px;border-radius:12px;overflow:hidden}
+.att-img img{display:block;width:auto;height:auto;max-width:min(300px,62vw);max-height:320px;border-radius:12px;object-fit:cover;background:var(--inner)}
+video.att{width:min(320px,64vw);max-height:340px;background:#000}
+audio.att{width:min(260px,62vw);height:40px;border-radius:20px}
+.att-aud{display:block;max-width:100%;margin:0 0 6px}
+.att-aud small{display:block;margin:0 0 4px;font-size:12px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(260px,62vw)}
+a.att-file{display:flex;align-items:center;gap:10px;padding:9px 12px;width:min(280px,62vw);box-sizing:border-box;border:1px solid color-mix(in srgb,currentColor 20%,transparent);background:color-mix(in srgb,currentColor 8%,transparent);color:inherit;text-decoration:none;}
+a.att-file:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+a.att-file .ic{font-size:22px;line-height:1}
+a.att-file .t{min-width:0;display:flex;flex-direction:column}
+a.att-file .t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+a.att-file .t small{font-size:12px;opacity:.75}
+.post .att-img img{max-width:min(420px,80vw);max-height:420px}
+.post video.att{width:min(480px,80vw);max-height:420px}.post a.att-file{width:min(320px,80vw)}.post audio.att{width:min(320px,80vw)}
+.cnt{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:4px;border-radius:999px;background:color-mix(in srgb,var(--accent) 24%,transparent);color:var(--eyebrow);font-size:11px;font-weight:700}
+.brand{position:relative}
+.brand .name{padding:4px 10px;margin:-4px -10px;border:1px solid transparent;border-radius:12px;transition:border-color .15s,background .15s}
+.brand .name:hover,.brand .name:focus-visible{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);outline:none}
+.brand .acct .logo{transition:box-shadow .15s}
+.brand .acct:hover .logo,.brand .acct:focus-visible .logo{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 55%,transparent)}
+.mini-link{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.mini-link:hover,.mini-link:focus-visible{background:none;color:var(--eyebrow);text-decoration:underline;outline:none}
+.acct-pop{position:absolute;top:100%;left:-6px;z-index:80;padding-top:10px;width:min(280px,92vw)}
+.acct-pop[hidden]{display:none}
+.acct-card{display:flex;flex-direction:column;gap:10px;padding:14px;background:linear-gradient(155deg,var(--card1),var(--card2));border:1px solid var(--line2);border-radius:14px;box-shadow:0 16px 40px #000a;color:var(--text);font-size:14px;font-weight:500;letter-spacing:0;line-height:1.35;text-transform:none}
+.acct-card .who{display:flex;align-items:center;gap:12px;min-width:0}
+.acct-card .ava{flex:none;width:48px;height:48px;font-size:17px}
+.acct-card .who>div{min-width:0}
+.acct-card b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-card .sub{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-card p{margin:0;color:var(--muted);font-size:13px}
+.acct-card .row2{display:flex;gap:8px}.acct-card .row2 button{flex:1;font-size:13px;padding:8px 6px}
+.acct-card>button{font-size:14px;padding:9px 10px}
+nav button[data-v="news"],nav button[data-v="projects"]{white-space:nowrap}
+@media(max-width:760px){nav button[data-v]{font-size:12px;padding:7px 1px}nav button[data-v="developers"]{white-space:nowrap}.cnt{margin-left:3px;min-width:15px;height:15px;padding:0 4px;font-size:10px}}
+#coffee{padding:7px 12px;font-size:18px;line-height:1}
+#gearMenu .gear-k{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:2px 4px 0}
+#gearMenu .theme-opts{display:flex;flex-direction:column;gap:4px}
+#gearMenu .theme-opts button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 20%,transparent);font-weight:650}
+#gearMenu hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
+:root[data-theme="newyear"]{color-scheme:dark;--bg:#07131f;--panel:#0e1d2b;--line:#23425d;--line2:#31597b;--text:#f3f7fc;--muted:#9fb5c9;--accent:#ff5d5d;--accent2:#d93b3b;--green:#5ee0a8;--eyebrow:#ffd37a;--glow:#1a3f55;--btn:#15293b;--btnh:#1e3852;--card1:#10212f;--card2:#0c1a26;--inner:#091623;--innerline:#203d55;--soft:#c3d4e4;--header:#08161fdd;--box:#10212f;--red:#ff8d8d;--namel:76%}
+:root[data-theme="newyear"] body{background:radial-gradient(ellipse at 18% -10%,var(--glow) 0,transparent 46%),radial-gradient(ellipse at 88% 0,#4a1a2a66 0,transparent 42%)}
+:root[data-theme="newyear"] button:hover{border-color:var(--accent)}
+:root[data-theme="newyear"] button.primary:hover,:root[data-theme="newyear"] .tabs button.on:hover{background:#ec4747}
+:root[data-theme="newyear"] header{border-bottom-color:#3a5a78}
+:root[data-theme="newyear"] header::before{content:"";position:absolute;left:0;right:0;bottom:-7px;height:9px;pointer-events:none;background:radial-gradient(circle,#ffd36e 0 2px,#ffd36e44 3px,transparent 4.5px) 0 0/72px 9px repeat-x,radial-gradient(circle,#ff5d5d 0 2px,#ff5d5d44 3px,transparent 4.5px) 18px 0/72px 9px repeat-x,radial-gradient(circle,#6ec8ff 0 2px,#6ec8ff44 3px,transparent 4.5px) 36px 0/72px 9px repeat-x,radial-gradient(circle,#7cf0a8 0 2px,#7cf0a844 3px,transparent 4.5px) 54px 0/72px 9px repeat-x;animation:ny-bulbs 3.2s ease-in-out infinite}
+@keyframes ny-bulbs{0%,100%{opacity:1}50%{opacity:.55}}
+#nyDecor{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#nyDecor .ny-l,#nyDecor .ny-r{position:absolute;bottom:calc(-4px + env(safe-area-inset-bottom,0px));width:clamp(120px,15.5vw,300px)}
+#nyDecor .ny-l{left:clamp(-24px,.8vw,18px)}
+#nyDecor .ny-r{right:clamp(-24px,.8vw,18px);transform:scaleX(-1)}
+#nyDecor .ny-tree{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 16px #000a)}
+#nyDecor .lt{animation:ny-tw 2.6s ease-in-out infinite}
+#nyDecor .starglow{animation:ny-star 3.4s ease-in-out infinite;transform-origin:110px 24px}
+@keyframes ny-tw{0%,100%{opacity:1}45%{opacity:.25}70%{opacity:.85}}
+@keyframes ny-star{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
+#nySnow{position:fixed;inset:0;width:100vw;height:100vh;z-index:30;pointer-events:none}
+@media(max-width:760px){#nyDecor .ny-l,#nyDecor .ny-r{width:30vw}}
+@media(prefers-reduced-motion:reduce){#nyDecor .lt,#nyDecor .starglow,:root[data-theme="newyear"] header::before{animation:none}}
+.acct-wrap{position:relative;display:flex;flex:none}
+</style>
+</head>
+<body>
+<div id="srvDown" role="alert" hidden><span aria-hidden="true">🛠</span><div><b>Сервер тимчасово недоступний</b><span>Ведуться роботи. Спробуй трохи пізніше, сторінка оновиться сама.</span></div></div>
+<header>
+  <div class="brand"><button class="name" onclick="go('home')" aria-label="Melia, на головну">Melia<small>Хаб розробника</small></button><div class="acct-wrap"><button class="acct" onclick="go('login')" aria-label="Акаунт: вхід і реєстрація"><span class="logo">M</span>Акаунт</button><div class="acct-pop" id="acctPop" hidden></div></div></div>
+  <nav class="nav-left">
+    <button data-v="chat" onclick="go('chat')">Головний чат <span id="msgBadge" class="badge" hidden></span></button>
+    <button data-v="people" onclick="go('people')">Люди</button>
+  </nav>
+  <nav class="nav-right">
+    <button data-v="news" onclick="go('news')">Новини <span class="cnt" id="navNews">0</span></button>
+    <button data-v="projects" onclick="go('projects')">Проєкти <span class="cnt" id="navProj">0</span></button>
+    <button data-v="developers" onclick="go('developers')">Розробники</button>
+    <button id="th" onclick="toggleTheme()" aria-label="Змінити тему">🌓</button>
+    <button class="primary" id="coffee" onclick="openM()" aria-label="Підтримати розробку" title="Підтримати розробку">☕</button>
+  </nav>
+</header>
+<main>
+  <section id="home" class="view">
+    <div class="intro"><div><div class="eyebrow">Блог розробника</div><h1>Привіт, я Melia ✨</h1><p>Тут будуть новини стосовно всього, що я роблю.</p><button class="primary" onclick="go('news')">Читати новини</button></div></div>
+  </section>
+
+  <section id="news" class="view">
+    <h2>Новини</h2>
+    <div class="grid" id="newsList"></div>
+  </section>
+
+  <section id="projects" class="view">
+    <h2>Проєкти</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="tabs" id="subtabs"></div>
+    <div class="grid" id="list"></div>
+  </section>
+
+  <section id="developers" class="view">
+    <div class="card dev">
+      <div class="avatar"><img src="data:image/jpeg;base64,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" alt="Віталій"></div>
+      <h2 style="margin:0">Віталій</h2>
+      <p style="color:var(--muted)">Проста людина, якій цікаво все, що пов’язано з IT.</p>
+      <p>Вивчаю Unreal Engine та Blender, пробую вайбкодінг і викладаю тут усе, що роблю.</p>
+      <div class="chips"><span class="tag">Unreal Engine</span><span class="tag">Blender</span><span class="tag">Вайбкодінг</span></div>
+    </div>
+  </section>
+
+  <section id="login" class="view">
+    <div class="auth">
+      <div class="notice" id="setupNote" hidden>Щоб вхід і чат працювали, запусти start.bat і відкрий http://localhost:8000</div>
+      <div class="card" id="profile" hidden>
+        <div class="vk">
+          <aside class="vk-side">
+            <label class="me-photo"><span class="ava big" id="myAva"></span><span class="over" id="photoHint">Додати фото</span><input type="file" id="myPhoto" accept="image/*" aria-label="Додати або замінити фото"></label>
+            <nav id="meTabs" aria-label="Розділи профілю">
+              <button type="button" data-p="" onclick="openPanel('')">Моя сторінка</button>
+              <button type="button" data-p="friends" onclick="togglePanel('friends')">Мої друзі <span id="friendBadge" class="badge" hidden></span></button>
+              <button type="button" data-p="inbox" onclick="togglePanel('inbox')">Мої повідомлення <span id="inboxBadge" class="badge" hidden></span></button>
+              <button type="button" data-p="games" onclick="togglePanel('games')">Ігри</button>
+            </nav>
+            <div class="mini" id="miniFriends" hidden>
+              <h3><button type="button" class="mini-link" onclick="showFriendsPanel()" title="Відкрити «Мої друзі»">Друзі <span id="miniCount"></span> ›</button></h3>
+              <div class="mini-grid" id="miniGrid"></div>
+            </div>
+          </aside>
+          <section class="vk-main">
+            <div class="me-top">
+              <div class="me-title"><h2 id="myName" class="editable" data-edit="name" tabindex="0" role="button" title="Натисни, щоб змінити нік"></h2><span class="status" id="myStatus">online</span><div class="bio editable" id="myBio" data-edit="bio" tabindex="0" role="button" title="Натисни, щоб змінити опис"></div></div>
+              <button type="button" id="gear" onclick="toggleGear()" aria-label="Налаштування" aria-expanded="false" aria-controls="gearMenu" title="Налаштування">⚙️</button>
+              <div id="gearMenu" hidden>
+                <span class="gear-k">Тема</span>
+                <div class="theme-opts" role="radiogroup" aria-label="Тема сайту">
+                  <button type="button" role="radio" data-theme-opt="dark" onclick="setTheme('dark')">🌙 Темна</button>
+                  <button type="button" role="radio" data-theme-opt="light" onclick="setTheme('light')">☀️ Світла</button>
+                  <button type="button" role="radio" data-theme-opt="newyear" onclick="setTheme('newyear')">🎄 Новий рік</button>
+                </div>
+                <hr>
+                <button type="button" onclick="toggleGear(false);logout()">Вийти з акаунту</button>
+                <button type="button" class="danger" onclick="toggleGear(false);removeAccount()">Видалити акаунт</button>
+              </div>
+            </div>
+            <div class="panel info" id="p-me"></div>
+            <div class="wall" id="wall-me"></div>
+            <div class="panel" id="p-friends" hidden>
+              <h3 style="margin-top:0">Запрошення в друзі</h3>
+              <div class="people" id="friendRequests"></div>
+              <h3>Мої друзі</h3>
+              <div class="people" id="friends"></div>
+            </div>
+            <div class="panel" id="p-inbox" hidden><h3>Особисті повідомлення</h3><div class="people" id="inboxList"></div></div>
+            <div class="panel" id="p-games" hidden><h3>Ігри</h3><p class="notice">Ігор поки немає.</p></div>
+            <div class="err" role="alert"></div>
+          </section>
+        </div>
+      </div>
+      <div id="forms">
+        <form class="card" id="loginForm" onsubmit="event.preventDefault();account(this,'login')">
+          <h2>Вхід</h2>
+          <label class="field">Email<input type="email" name="email" autocomplete="email" required></label>
+          <label class="field">Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+          <label class="check"><input type="checkbox" id="remember"> Запам’ятати вхід</label>
+          <button type="button" class="link" onclick="showReg(true)">Реєстрація</button>
+          <button class="primary">Увійти</button>
+          <div class="err" role="alert"></div>
+        </form>
+        <form class="card" id="regForm" hidden onsubmit="event.preventDefault();account(this,'register')">
+          <h2>Реєстрація</h2>
+          <div class="picker">
+            <span class="ava big" id="regAva"></span>
+            <div class="picker-actions">
+              <label class="upload">📷 Завантажити фото<input type="file" id="photo" accept="image/*"></label>
+              <button type="button" class="link" id="dropPhoto" onclick="newPhoto='';el('photo').value='';paintPicker()" hidden>Прибрати фото</button>
+            </div>
+            <div id="swatches" role="group" aria-label="Колір заглушки"></div>
+          </div>
+          <label class="field">Ім’я<input type="text" name="first" autocomplete="given-name" maxlength="30" required></label>
+          <label class="field">Прізвище<input type="text" name="last" autocomplete="family-name" maxlength="30" required></label>
+          <label class="field">Email<input type="email" name="email" autocomplete="email" required></label>
+          <label class="field">Пароль (від 6 символів)<input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
+          <button class="primary">Зареєструватися</button>
+          <div class="err" role="alert"></div>
+          <button type="button" class="link" onclick="showReg(false)">← Назад до входу</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="people" class="view">
+    <div class="people-hero">
+      <div><div class="eyebrow">Спільнота</div><h1>Люди</h1><p>Усі, хто є на Melia. Шукай за іменем, відкривай профілі та додавай у друзі.</p></div>
+      <div class="stat">Людей<b id="peopleCount">0</b></div>
+    </div>
+    <div class="people-bar">
+      <form class="people-search" onsubmit="event.preventDefault();loadPeople()">
+        <div class="field">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="peopleQ" maxlength="60" placeholder="Пошук за іменем або прізвищем" aria-label="Пошук людей" autocomplete="off" oninput="peopleInput()">
+        </div>
+        <button class="primary">Пошук</button>
+      </form>
+    </div>
+    <p class="err" id="peopleErr" role="alert"></p>
+    <div class="people-grid" id="peopleGrid"></div>
+  </section>
+
+  <section id="chat" class="view">
+    <div class="chatbox">
+      <div class="chat-head"><span class="logo">M</span><div><b>Головний чат</b><small id="chatOnline">Спільний чат</small></div></div>
+      <div class="msgs" id="msgs"></div>
+      <div class="err" id="sendErr" role="alert"></div>
+      <div class="attach-bar" id="attMsg" hidden></div>
+      <form class="composer" id="sendForm" onsubmit="event.preventDefault();sendMsg()" hidden>
+        <button type="button" class="clip-btn" id="clipMsg" aria-label="Прикріпити файл" title="Прикріпити файл"></button>
+        <button type="button" class="emoji-btn" data-emoji-for="msg" aria-label="Смайлики" title="Смайлики">😊</button>
+        <textarea id="msg" rows="1" maxlength="500" placeholder="Повідомлення" aria-label="Повідомлення"></textarea>
+        <button class="primary" aria-label="Надіслати">➤</button>
+      </form>
+      <div class="composer locked" id="locked">Писати можуть лише зареєстровані <button class="primary" onclick="go('login')">Увійти</button></div>
+    </div>
+  </section>
+  <section id="personPage" class="view"><div class="auth wide">
+    <button type="button" onclick="returnFromPerson()" style="align-self:flex-start">← Назад</button>
+    <div class="card" id="personProfile"><div class="vk">
+      <aside class="vk-side">
+        <div class="me-photo" style="cursor:default"><span class="ava big" id="pageAva"></span></div>
+        <div class="person-actions"><button type="button" id="pageFriend"></button><button type="button" class="primary" id="pageMessage">Написати повідомлення</button></div>
+        <nav id="personTabs" aria-label="Розділи профілю">
+          <button type="button" data-pp="" class="on" onclick="openPersonPanel('')">Сторінка</button>
+          <button type="button" data-pp="friends" onclick="togglePersonPanel('friends')">Друзі <span id="pageFriendCount"></span></button>
+          <button type="button" data-pp="games" onclick="togglePersonPanel('games')">Ігри</button>
+        </nav>
+        <div class="mini" id="pageMini" hidden>
+          <h3><button type="button" class="mini-link" onclick="showPersonFriends()" title="Усі друзі">Друзі <span id="pageMiniCount"></span> ›</button></h3>
+          <div class="mini-grid" id="pageMiniGrid"></div>
+        </div>
+      </aside>
+      <section class="vk-main">
+        <div class="me-top"><div class="me-title"><h2 id="pageName"></h2><span class="status" id="pageStatus"></span><div class="bio" id="pageBio" hidden></div></div></div>
+        <div class="panel info" id="pp-me"></div>
+        <div class="wall" id="wall-pp"></div>
+        <div class="panel" id="pp-friends" hidden><h3 style="margin-top:0">Друзі</h3><div class="people" id="pageFriends"></div></div>
+        <div class="panel" id="pp-games" hidden><h3>Ігри</h3><p class="notice">Ігор поки немає.</p></div>
+        <div class="err" id="pageErr" role="alert"></div>
+      </section>
+    </div></div>
+  </div></section>
+  <section id="dm" class="view"><div class="chatbox"><div class="chat-head"><button onclick="go('personPage')" aria-label="Назад">←</button><button type="button" class="ava" id="dmAva" aria-label="Відкрити профіль співрозмовника"></button><div><b id="dmName"></b><small>Особисті повідомлення</small></div></div><div class="msgs" id="dmMsgs"></div><div class="attach-bar" id="attDm" hidden></div><form class="composer" onsubmit="event.preventDefault();sendPrivate()"><button type="button" class="clip-btn" id="clipDm" aria-label="Прикріпити файл" title="Прикріпити файл"></button><button type="button" class="emoji-btn" data-emoji-for="dmInput" aria-label="Смайлики" title="Смайлики">😊</button><textarea id="dmInput" rows="1" maxlength="500" placeholder="Повідомлення"></textarea><button class="primary" aria-label="Надіслати">➤</button></form></div></section>
+</main>
+
+<div class="modal" id="m" onclick="if(event.target===this)closeM()">
+  <div class="box">
+    <h2>Дякую за підтримку 💜</h2>
+    <p>Добровільний внесок на каву. Будь-яка сума.</p>
+    <div class="num" id="card">0000 0000 0000 0000</div>
+    <div class="actions"><button onclick="closeM()">Закрити</button><button class="primary" onclick="copyC()" id="cp">Скопіювати</button></div>
+  </div>
+</div>
+
+<div class="modal" id="person" onclick="if(event.target===this)closePerson()">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="personName">
+    <span class="ava big" id="personAva"></span>
+    <h2 id="personName"></h2>
+    <button type="button" class="primary" id="personAction"></button>
+    <button type="button" onclick="closePerson()">Закрити</button>
+    <div class="err" id="personErr" role="alert"></div>
+  </div>
+</div>
+
+<div class="online" id="online"><i></i><span>Online: <b id="onn">—</b></span></div>
+<script>
+var CARD="0000 0000 0000 0000"; // впиши свій номер картки сюди
+var ITEMS=[ // додавай свої проєкти: cat = "Програми" | "Ігри" | "Адони" | "3D-моделі" (для адонів ще sub:"Blender")
+ /* {t:"Назва",cat:"Ігри",d:"Опис"} */
+];
+var CATS=["Усе","Програми","Ігри","Адони","3D-моделі"],SUBS={"Адони":["Blender"]},cur="Усе",sub="";
+function go(v){location.hash=v}
+function show(){
+ var v=(location.hash||"#home").slice(1);
+ if(v.indexOf("user=")===0){currentPersonId=decodeURIComponent(v.slice(5));v="personPage"}
+ if(v.indexOf("dm=")===0){currentDmId=decodeURIComponent(v.slice(3));v="dm"}
+ if(!document.getElementById(v)||v==="m")v="home";
+ document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id===v)});
+ document.querySelectorAll("nav [data-v]").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+ window.scrollTo(0,0);
+ document.querySelector("header .acct").classList.toggle("on",v==="login");
+ onView(v);
+ if(v==="personPage"&&currentPersonId)loadPersonPage(currentPersonId);
+ if(v==="dm"&&currentDmId)loadPrivate(true);
+}
+function render(){
+ var t=document.getElementById("tabs");t.innerHTML="";
+ CATS.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.className=c===cur?"on":"";b.onclick=function(){cur=c;sub="";render()};t.appendChild(b)});
+ var st=document.getElementById("subtabs");st.innerHTML="";
+ (SUBS[cur]||[]).forEach(function(c){var b=document.createElement("button");b.textContent=c;b.className=c===sub?"on":"";b.onclick=function(){sub=sub===c?"":c;render()};st.appendChild(b)});
+ var l=document.getElementById("list"),f=ITEMS.filter(function(i){return (cur==="Усе"||i.cat===cur)&&(!sub||i.sub===sub)});
+ l.textContent="";document.getElementById("navProj").textContent=ITEMS.length;
+ if(!f.length){var empty=add(l,"div","empty","");add(empty,"strong","","Тут поки порожньо");empty.appendChild(document.createTextNode("Скоро з’явиться щось цікаве ✨"))}
+ f.forEach(function(i){var d=document.createElement("div");d.className="card";d.innerHTML='<span class="tag"></span><h3></h3><p></p>';d.children[0].textContent=i.cat;d.children[1].textContent=i.t;d.children[2].textContent=i.d;l.appendChild(d)});
+}
+function openM(){document.getElementById("card").textContent=CARD;document.getElementById("m").classList.add("on")}
+function closeM(){document.getElementById("m").classList.remove("on")}
+function copyC(){try{navigator.clipboard.writeText(CARD);document.getElementById("cp").textContent="Скопійовано ✓"}catch(e){}}
+var THEMES=["dark","light","newyear"];
+function currentTheme(){var t=document.documentElement.getAttribute("data-theme");return THEMES.indexOf(t)>=0?t:"dark"}
+function paintThemeColor(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()||"#0b0d12")}
+function setTheme(n){ // темна, світла або «Новий рік»
+ document.documentElement.setAttribute("data-theme",n);
+ try{localStorage.setItem("melia-theme",n)}catch(e){}
+ syncTheme();
+}
+function toggleTheme(){setTheme(THEMES[(THEMES.indexOf(currentTheme())+1)%THEMES.length])}
+function syncTheme(){
+ var t=currentTheme();paintThemeColor();
+ document.querySelectorAll("[data-theme-opt]").forEach(function(b){var on=b.dataset.themeOpt===t;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});
+ if(t==="newyear")startNY();else stopNY();
+}
+try{var s=localStorage.getItem("melia-theme");if(s)document.documentElement.setAttribute("data-theme",s)}catch(e){}
+/* ===== Тема «Новий рік»: ялинки з обох боків і сніг по всьому сайту ===== */
+var ny={on:false,raf:0,canvas:null,ctx:null,decor:null,flakes:[],sprites:null,w:0,h:0,dpr:1,last:0,t:0};
+function nyRand(seed){var s=seed;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
+function nyTree(uid,seed){ // ялинка: гілки з голками, сніг на лапах, гірлянда з вогниками, кульки й зірка
+ var R=nyRand(seed),o=[],lights=[];
+ var tiers=[{t:34,b:98,hw:30,p:"M110 34C104 52 92 66 80 88Q110 98 140 88C128 66 116 52 110 34Z"},
+  {t:66,b:152,hw:50,p:"M110 66C100 92 80 112 60 138Q110 152 160 138C140 112 120 92 110 66Z"},
+  {t:104,b:208,hw:66,p:"M110 104C96 134 70 158 44 190Q110 208 176 190C150 158 124 134 110 104Z"},
+  {t:150,b:270,hw:82,p:"M110 150C92 186 58 212 28 250Q110 270 192 250C162 212 128 186 110 150Z"},
+  {t:200,b:334,hw:98,p:"M110 200C88 240 48 268 12 310Q110 334 208 310C172 268 132 240 110 200Z"}];
+ o.push('<svg class="ny-tree" viewBox="0 0 220 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>');
+ o.push('<linearGradient id="f'+uid+'" x1="0" x2="1"><stop offset="0" stop-color="#0a3a29"/><stop offset=".38" stop-color="#17704a"/><stop offset=".6" stop-color="#1e8052"/><stop offset="1" stop-color="#08301f"/></linearGradient>');
+ o.push('<linearGradient id="v'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".65" stop-color="#001a0e" stop-opacity=".12"/><stop offset="1" stop-color="#001a0e" stop-opacity=".55"/></linearGradient>');
+ o.push('<linearGradient id="k'+uid+'" x1="0" x2="1"><stop offset="0" stop-color="#3b2415"/><stop offset=".5" stop-color="#6b4528"/><stop offset="1" stop-color="#2b1a0f"/></linearGradient>');
+ o.push('<radialGradient id="m'+uid+'" cx=".5" cy=".35" r=".65"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#dcebf8"/><stop offset="1" stop-color="#b9d0e6" stop-opacity="0"/></radialGradient>');
+ [["r","#ff8a8a","#b3141b"],["g","#fff0a8","#c48a14"],["b","#9ccdff","#1b55b5"],["s","#ffffff","#8e9db0"]].forEach(function(c){o.push('<radialGradient id="'+c[0]+uid+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></radialGradient>')});
+ o.push('<radialGradient id="q'+uid+'" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".75"/><stop offset="1" stop-color="#ffd36e" stop-opacity="0"/></radialGradient>');
+ o.push('<linearGradient id="y'+uid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#e0a21a"/></linearGradient>');
+ o.push('<filter id="r'+uid+'" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".085" numOctaves="2" seed="'+seed%90+'" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>');
+ o.push('<filter id="s'+uid+'" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation=".7"/></filter></defs>');
+ o.push('<rect x="100" y="316" width="20" height="30" rx="2" fill="url(#k'+uid+')"/>');
+ o.push('<g filter="url(#r'+uid+')">');
+ tiers.forEach(function(t){o.push('<path d="'+t.p+'" fill="url(#f'+uid+')"/><path d="'+t.p+'" fill="url(#v'+uid+')"/>')});
+ o.push('</g><g stroke-linecap="round" fill="none">');
+ tiers.forEach(function(t,i){ // голки: короткі штрихи всередині кожного ярусу
+  for(var n=0;n<34+i*10;n++){
+   var y=t.t+6+R()*(t.b-t.t-14),hw=t.hw*(y-t.t)/(t.b-t.t)*.9,x=110+(R()*2-1)*hw,dir=x<110?-1:1,len=5+R()*6;
+   o.push('<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'l'+(dir*len*.6).toFixed(1)+' '+(len*.9).toFixed(1)+'" stroke="'+(R()<.5?'#38b27a':'#04261a')+'" stroke-opacity="'+(.22+R()*.3).toFixed(2)+'" stroke-width="'+(1+R()*.9).toFixed(1)+'"/>');
+  }
+ });
+ o.push('</g>');
+ // сніг на нижніх лапах ярусів
+ o.push('<g fill="none" stroke="#fff" stroke-linecap="round" filter="url(#s'+uid+')">');
+ var edges=[["M80 88Q110 98 140 88",5],["M60 138Q110 152 160 138",6],["M44 190Q110 208 176 190",7],["M28 250Q110 270 192 250",8],["M12 310Q110 334 208 310",9]];
+ edges.forEach(function(e,i){o.push('<path d="'+e[0]+'" stroke-width="'+e[1]+'" stroke-dasharray="'+(16+i*3)+' 6 9 5 '+(12+i)+' 7" opacity=".92"/>')});
+ o.push('</g><g fill="#fff">');
+ [[96,70,7,2.6],[128,76,6,2.2],[78,118,8,2.8],[148,122,7,2.6],[96,150,9,3],[130,160,8,2.8],[60,176,9,3],[160,178,8,3],[70,224,10,3.2],[154,230,9,3],[92,246,9,3],[122,256,9,3],[40,282,10,3.2],[176,284,10,3.2],[84,300,10,3.2],[140,304,10,3.2]].forEach(function(c){o.push('<ellipse cx="'+c[0]+'" cy="'+c[1]+'" rx="'+c[2]+'" ry="'+c[3]+'" opacity=".78" transform="rotate('+(R()*14-7).toFixed(0)+' '+c[0]+' '+c[1]+')"/>')});
+ o.push('</g>');
+ // гірлянда: золоті намистинки + вогники
+ var gar=[[72,124,110,146,148,124],[58,168,110,196,162,168],[42,224,110,258,178,224],[26,284,110,322,194,284]],cols=["#ffd36e","#ff5d5d","#6ec8ff","#7cf0a8","#ff9ad5"];
+ gar.forEach(function(g){
+  var p='M'+g[0]+' '+g[1]+'Q'+g[2]+' '+g[3]+' '+g[4]+' '+g[5];
+  o.push('<path d="'+p+'" fill="none" stroke="#7a5a17" stroke-width="1.1" opacity=".9"/><path d="'+p+'" fill="none" stroke="#ffd36e" stroke-width="2.4" stroke-linecap="round" stroke-dasharray=".1 5.6"/>');
+  var n=Math.round((g[4]-g[0])/15);for(var i=0;i<=n;i++){var t=i/n,x=(1-t)*(1-t)*g[0]+2*t*(1-t)*g[2]+t*t*g[4],y=(1-t)*(1-t)*g[1]+2*t*(1-t)*g[3]+t*t*g[5];lights.push([x,y+2.5])}
+ });
+ // кульки
+ [[84,128,"r",6],[136,112,"b",5.5],[118,92,"g",5],[70,174,"g",6.5],[152,168,"r",6],[108,158,"b",6],[52,236,"r",7],[168,232,"b",6.5],[112,224,"g",6.5],[84,254,"s",6],[142,256,"r",6.5],[34,296,"g",7],[186,294,"r",7],[78,292,"b",7],[146,298,"s",7],[112,314,"r",7]].forEach(function(b){
+  o.push('<line x1="'+b[0]+'" y1="'+(b[1]-b[3]-3)+'" x2="'+b[0]+'" y2="'+(b[1]-b[3])+'" stroke="#e8c15a" stroke-width="1"/><rect x="'+(b[0]-1.8)+'" y="'+(b[1]-b[3]-1.6)+'" width="3.6" height="2.6" rx=".8" fill="#e8c15a"/>');
+  o.push('<circle cx="'+b[0]+'" cy="'+b[1]+'" r="'+b[3]+'" fill="url(#'+b[2]+uid+')"/><circle cx="'+(b[0]-b[3]*.35).toFixed(1)+'" cy="'+(b[1]-b[3]*.4).toFixed(1)+'" r="'+(b[3]*.26).toFixed(1)+'" fill="#fff" opacity=".8"/>');
+ });
+ // вогники, що мерехтять
+ lights.forEach(function(p,i){
+  var c=cols[(i+seed)%cols.length],d=((i*0.37+seed*.13)%2.6).toFixed(2);
+  o.push('<g class="lt" style="animation-delay:-'+d+'s"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4.6" fill="'+c+'" opacity=".28"/><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2" fill="'+c+'"/><circle cx="'+(p[0]-.5).toFixed(1)+'" cy="'+(p[1]-.6).toFixed(1)+'" r=".7" fill="#fff" opacity=".9"/></g>');
+ });
+ // зірка
+ var st=[];for(var k=0;k<10;k++){var rr=k%2?6.2:15,an=-Math.PI/2+k*Math.PI/5;st.push((110+rr*Math.cos(an)).toFixed(1)+','+(24+rr*Math.sin(an)).toFixed(1))}
+ o.push('<circle cx="110" cy="24" r="28" fill="url(#q'+uid+')" class="starglow"/><polygon points="'+st.join(' ')+'" fill="url(#y'+uid+')" stroke="#b97d0c" stroke-width=".6" stroke-linejoin="round"/>');
+ // кучугура під ялинкою
+ o.push('<ellipse cx="110" cy="344" rx="108" ry="15" fill="url(#m'+uid+')"/><ellipse cx="62" cy="346" rx="34" ry="8" fill="#fff" opacity=".7"/><ellipse cx="164" cy="347" rx="40" ry="8" fill="#fff" opacity=".7"/></svg>');
+ return o.join('');
+}
+function nySprites(){ // заздалегідь намальовані сніжинки: м'які «боке» та кристалики
+ function disk(size,soft){var c=document.createElement("canvas");c.width=c.height=size;var x=c.getContext("2d"),g=x.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(soft,"rgba(255,255,255,.8)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,size,size);return c}
+ function crystal(size){var c=document.createElement("canvas");c.width=c.height=size;var x=c.getContext("2d"),m=size/2;x.translate(m,m);x.strokeStyle="rgba(255,255,255,.95)";x.lineCap="round";x.shadowColor="rgba(190,225,255,.9)";x.shadowBlur=size*.08;x.lineWidth=size*.05;
+  for(var i=0;i<6;i++){x.save();x.rotate(i*Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-m*.82);x.moveTo(0,-m*.42);x.lineTo(m*.2,-m*.62);x.moveTo(0,-m*.42);x.lineTo(-m*.2,-m*.62);x.moveTo(0,-m*.64);x.lineTo(m*.12,-m*.76);x.moveTo(0,-m*.64);x.lineTo(-m*.12,-m*.76);x.stroke();x.restore()}
+  x.fillStyle="rgba(255,255,255,.95)";x.beginPath();x.arc(0,0,size*.045,0,7);x.fill();return c}
+ return {sharp:disk(32,.5),soft:disk(96,.12),crystal:crystal(64)};
+}
+function nyFlakes(){
+ var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,area=ny.w*ny.h,total=Math.max(70,Math.min(280,Math.round(area/7000)))*(calm?.4:1),L=[];
+ function mk(layer){
+  var f={layer:layer,x:Math.random()*ny.w,y:Math.random()*ny.h,ph:Math.random()*6.28,rot:Math.random()*6.28};
+  if(layer===0){f.s=2.2+Math.random()*1.8;f.vy=22+Math.random()*20;f.a=.5+Math.random()*.25;f.amp=6+Math.random()*10;f.fr=.6+Math.random()*.8;f.k=.5;f.img=ny.sprites.sharp}
+  else if(layer===1){f.s=4+Math.random()*3.5;f.vy=44+Math.random()*34;f.a=.68+Math.random()*.22;f.amp=12+Math.random()*18;f.fr=.5+Math.random()*.7;f.k=.8;f.img=Math.random()<.22?ny.sprites.crystal:ny.sprites.sharp;f.spin=(Math.random()-.5)*1.1}
+  else{f.s=14+Math.random()*16;f.vy=110+Math.random()*80;f.a=.22+Math.random()*.2;f.amp=18+Math.random()*26;f.fr=.4+Math.random()*.5;f.k=1.3;f.img=ny.sprites.soft}
+  if(calm)f.vy*=.55;return f;
+ }
+ for(var i=0;i<total;i++)L.push(mk(i<total*.58?0:i<total*.9?1:2));
+ return L;
+}
+function nyResize(){
+ if(!ny.canvas)return;ny.dpr=Math.min(window.devicePixelRatio||1,2);ny.w=window.innerWidth;ny.h=window.innerHeight;
+ ny.canvas.width=Math.round(ny.w*ny.dpr);ny.canvas.height=Math.round(ny.h*ny.dpr);ny.ctx.setTransform(ny.dpr,0,0,ny.dpr,0,0);
+ ny.flakes=nyFlakes();
+}
+function nyFrame(now){
+ if(!ny.on)return;ny.raf=requestAnimationFrame(nyFrame);
+ var dt=Math.min(.05,(now-ny.last)/1000||.016);ny.last=now;ny.t+=dt;
+ var c=ny.ctx,t=ny.t,wind=Math.sin(t*.13)*14+Math.sin(t*.41+1)*8+Math.max(0,Math.sin(t*.07))*10;
+ c.clearRect(0,0,ny.w,ny.h);
+ for(var i=0;i<ny.flakes.length;i++){
+  var f=ny.flakes[i];
+  f.y+=f.vy*dt;f.x+=(wind*f.k+Math.sin(t*f.fr+f.ph)*f.amp)*dt;
+  if(f.y>ny.h+f.s){f.y=-f.s;f.x=Math.random()*ny.w}
+  if(f.x>ny.w+f.s)f.x=-f.s;else if(f.x<-f.s)f.x=ny.w+f.s;
+  c.globalAlpha=f.a*(.85+.15*Math.sin(t*1.7+f.ph));
+  if(f.spin){f.rot+=f.spin*dt;c.save();c.translate(f.x,f.y);c.rotate(f.rot);c.drawImage(f.img,-f.s,-f.s,f.s*2,f.s*2);c.restore()}
+  else c.drawImage(f.img,f.x-f.s,f.y-f.s,f.s*2,f.s*2);
+ }
+ c.globalAlpha=1;
+}
+function startNY(){
+ if(ny.on)return;ny.on=true;
+ ny.decor=document.createElement("div");ny.decor.id="nyDecor";ny.decor.setAttribute("aria-hidden","true");
+ ny.decor.innerHTML='<div class="ny-l">'+nyTree("a",7)+'</div><div class="ny-r">'+nyTree("b",23)+'</div>';
+ document.body.appendChild(ny.decor);
+ ny.canvas=document.createElement("canvas");ny.canvas.id="nySnow";ny.canvas.setAttribute("aria-hidden","true");document.body.appendChild(ny.canvas);
+ ny.ctx=ny.canvas.getContext("2d");ny.sprites=ny.sprites||nySprites();ny.t=0;ny.last=performance.now();
+ nyResize();ny.raf=requestAnimationFrame(nyFrame);
+}
+function stopNY(){
+ if(!ny.on)return;ny.on=false;cancelAnimationFrame(ny.raf);
+ if(ny.decor)ny.decor.remove();if(ny.canvas)ny.canvas.remove();ny.decor=ny.canvas=ny.ctx=null;ny.flakes=[];
+}
+window.addEventListener("resize",function(){if(ny.on)nyResize()});
+document.addEventListener("visibilitychange",function(){if(!ny.on)return;if(document.hidden)cancelAnimationFrame(ny.raf);else{ny.last=performance.now();ny.raf=requestAnimationFrame(nyFrame)}});
+var NEWS=[ // новий пост додавай в КІНЕЦЬ списку: d = дата і час РРРР-ММ-ДДTГГ:ХХ, t = заголовок, p = текст
+ {d:"2026-12-10T18:00",t:"Запуск сайту Melia",p:"Це перший пост. Тут я розповідатиму, чим займаюсь і що створюю."},
+ {d:"2026-12-10T18:02",t:"Вивчаю Unreal Engine та Blender",p:"Пробую вайбкодінг, роблю перші проєкти. Скоро з’являться перші результати."}
+];
+function renderNews(){ // найновіші зверху, старіші нижче
+ var n=document.getElementById("newsList");n.innerHTML="";document.getElementById("navNews").textContent=NEWS.length;
+ NEWS.map(function(x,i){return {x:x,i:i}}).sort(function(a,b){return a.x.d<b.x.d?1:a.x.d>b.x.d?-1:b.i-a.i}).forEach(function(o){
+  var c=document.createElement("div");c.className="card";c.innerHTML="<h3></h3><small></small><p></p>";
+  var dt=new Date(o.x.d.length>10?o.x.d:o.x.d+"T12:00:00");
+  c.children[1].textContent=dt.toLocaleDateString("uk-UA",{day:"numeric",month:"long",year:"numeric"})+(o.x.d.length>10?", "+dt.toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"}):"");
+  c.children[0].textContent=o.x.t;c.children[2].textContent=o.x.p;n.appendChild(c)});
+}
+var srvFails=0,srvDown=false;
+function serverState(ok,strong){ // два невдалі запити підряд (або один від дії користувача) = сервер вимкнено
+ if(ok){srvFails=0;if(srvDown){srvDown=false;paintSrv();if(typeof checkSession==="function")checkSession()}return}
+ srvFails+=strong?2:1;if(srvFails>=2&&!srvDown){srvDown=true;paintSrv()}
+}
+function paintSrv(){
+ var bar=document.getElementById("srvDown");bar.hidden=!srvDown;document.body.classList.toggle("down",srvDown);
+ document.body.style.setProperty("--bar",srvDown?bar.offsetHeight+"px":"0px");
+}
+function isMobile(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(window.matchMedia&&matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<900)}
+function paintStatus(box,online,device){ // "online" + значок: 💻 з комп'ютера, 📱 з телефона
+ box.textContent="";box.classList.toggle("off",!online);
+ add(box,"span","",online?"online":"офлайн");
+ if(online&&device){var i=add(box,"span","devicon",device==="mobile"?"📱":"💻");i.title=device==="mobile"?"Сидить з телефона":"Сидить з комп’ютера";i.setAttribute("aria-label",i.title)}
+}
+function setOnline(n){ // null = ще не підключено, показуємо "—"
+ document.getElementById("onn").textContent=n===null?"—":n;
+ document.getElementById("chatOnline").textContent=n===null?"Спільний чат":"Online: "+n;
+ document.getElementById("online").classList.toggle("live",n!==null);
+}
+async function roomOnline(){ // якщо адреси бази немає: "кімната" Claude (лише там, де вона працює)
+ try{if(!window.claude)return;var r=await claude.use("room");if(!r)return;
+  r.onPeers(function(c){var n=c.peers.filter(function(p){return p.kind==="viewer"}).length;setOnline(Math.max(1,n))},function(){setOnline(null)});
+  await r.presence({here:1});
+ }catch(e){}
+}
+(function(){ // online рахує server.py: кожен відвідувач відмічається раз на 10 с
+ if(window.claude){roomOnline();return}
+ if(!/^http/.test(location.protocol))return;
+ var id="";
+ try{id=localStorage.getItem("melia-visitor")||""}catch(e){}
+ if(!id){id=Math.random().toString(36).slice(2,12);try{localStorage.setItem("melia-visitor",id)}catch(e){}}
+ var retry=0;
+ function leave(){try{navigator.sendBeacon("api/leave?v="+id)}catch(e){}}
+ async function beat(){
+  if(document.hidden)return;
+  try{var hd={};if(typeof session!=="undefined"&&session)hd.Authorization="Bearer "+session.token;var r=await fetch("api/online?v="+id+"&d="+(isMobile()?"m":"p"),{cache:"no-store",headers:hd});if(!r.ok)throw 0;setOnline((await r.json()).online);serverState(true)}
+  catch(e){setOnline(null);serverState(false);if(!retry)retry=setTimeout(function(){retry=0;beat()},3000)}
+ }
+ window.pingOnline=beat;beat();setInterval(beat,10000);
+ document.addEventListener("visibilitychange",function(){if(document.hidden)leave();else beat()});
+ window.addEventListener("pagehide",leave);window.addEventListener("pageshow",function(e){if(e.persisted)beat()});
+})();
+// ===== Акаунт і чат ===== (дані зберігає server.py у папці data)
+var SKEY="melia-session",session=null,chatTimer=0,chatData=[],chatSeen="",chatState="",sending=false,newPhoto="",newColor=0,currentPersonId="",currentDmId="",dmTimer=0,unreadTimer=0;
+var hasServer=/^http/.test(location.protocol);
+var personReturnHash="#chat";
+var COLORS=[["#ff885e","#ff516a"],["#ffcd6a","#ffa85c"],["#82b1ff","#665fff"],["#a0de7e","#54cb68"],["#53edd6","#28c9b7"],["#72d5fd","#2a9ef1"],["#e0a2f3","#d669ed"]];
+var HUES=[352,30,246,128,172,204,290];
+function el(id){return document.getElementById(id)}
+function add(parent,tag,cls,text){var e=document.createElement(tag);e.className=cls;e.textContent=text;parent.appendChild(e);return e}
+function saveSession(){try{(session.remember?localStorage:sessionStorage).setItem(SKEY,JSON.stringify(session))}catch(e){}}
+function forgetSession(){try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY)}catch(e){}}
+async function api(method,path,body){
+ var h={},r,d;
+ if(session)h.Authorization="Bearer "+session.token;
+ if(body)h["Content-Type"]="application/json";
+ try{r=await fetch(path,{method:method,headers:h,body:body?JSON.stringify(body):undefined,cache:"no-store"});d=await r.json()}
+ catch(e){serverState(false,true);throw new Error("Сервер тимчасово недоступний. Ведуться роботи.")}
+ serverState(true);
+ if(!r.ok){var err=new Error(d.error||"Щось пішло не так.");err.status=r.status;throw err}
+ return d;
+}
+function avatar(box,u){ // фото або кольорова заглушка з першою літерою
+ var c=COLORS[u.color]||["#9aa3b2","#6b7385"],src=u.preview||(u.photo?"avatar/"+encodeURIComponent(u.id)+"?v="+u.photo:"");
+ box.textContent="";box.style.background="linear-gradient("+c[0]+","+c[1]+")";
+ if(src){var i=document.createElement("img");i.alt="";i.src=src;box.appendChild(i)}
+ else box.textContent=(u.name||"?").trim().split(/\s+/).slice(0,2).map(function(w){return Array.from(w)[0]||""}).join("").toUpperCase();
+}
+function paintPicker(){
+ var f=el("regForm").elements;
+ avatar(el("regAva"),{color:newColor,preview:newPhoto,name:(f.first.value+" "+f.last.value).trim()||"M"});
+ el("dropPhoto").hidden=!newPhoto;
+ document.querySelectorAll("#swatches button").forEach(function(b,i){b.setAttribute("aria-pressed",!newPhoto&&i===newColor)});
+}
+function resetPicker(){newPhoto="";newColor=Math.floor(Math.random()*COLORS.length);el("photo").value="";paintPicker()}
+function shrinkPhoto(file,err,done){ // обрізаємо в квадрат і зменшуємо до 256×256
+ if(!file)return;
+ var img=new Image(),url=URL.createObjectURL(file);
+ img.onload=function(){
+  var side=Math.min(img.width,img.height),c=document.createElement("canvas");c.width=c.height=256;
+  var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,256,256);
+  g.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,256,256);
+  err.textContent="";URL.revokeObjectURL(url);done(c.toDataURL("image/jpeg",.85));
+ };
+ img.onerror=function(){err.textContent="Не вдалося відкрити це фото. Спробуй JPG або PNG.";URL.revokeObjectURL(url)};
+ img.src=url;
+}
+function readPhoto(file){shrinkPhoto(file,el("regForm").querySelector(".err"),function(data){newPhoto=data;paintPicker()})}
+function changePhoto(input){
+ var err=el("profile").querySelector(".err"),file=input.files[0];input.value="";
+ shrinkPhoto(file,err,async function(data){
+  try{var d=await api("POST","api/photo",{photo:data});if(session){session.user=d.user;saveSession();paintAuth()}}
+  catch(e){if(e.status===401)dropSession();else err.textContent=e.message}
+ });
+}
+async function account(form,mode){
+ if(!hasServer)return;
+ var err=form.querySelector(".err"),btn=form.querySelector("button.primary");err.textContent="";btn.disabled=true;
+ try{
+  var body={email:form.elements.email.value.trim(),password:form.elements.password.value,remember:el("remember").checked};
+  if(mode==="register"){body.first=form.elements.first.value;body.last=form.elements.last.value;body.color=newColor;body.photo=newPhoto}
+  var d=await api("POST","api/"+mode,body);
+  forgetSession();session={token:d.token,user:d.user,remember:body.remember};saveSession();
+  if(!unreadTimer)unreadTimer=setInterval(updateUnread,5000);updateUnread();
+  el("loginForm").reset();el("regForm").reset();resetPicker();showReg(false);paintAuth();
+  openPanel("");go("login");window.scrollTo(0,0); // після входу й реєстрації — профіль
+ }catch(e){err.textContent=e.message}
+ btn.disabled=false;
+}
+function showReg(on){
+ el("loginForm").hidden=on;el("regForm").hidden=!on;
+ document.querySelectorAll("#forms .err").forEach(function(e){e.textContent=""});
+}
+function dropSession(){session=null;if(el("acctPop"))el("acctPop").hidden=true;attMsg.clear();attDm.clear();window.pingedFor="";forgetSession();openPanel("");toggleGear(false);closePerson();el("friends").textContent="";el("wall-me").textContent="";el("wall-me").dataset.page="";paintAuth();}
+function openPanel(name){ // "" = Моя сторінка (інформація), інакше один із розділів
+ ["friends","inbox","games"].forEach(function(p){el("p-"+p).hidden=p!==name});
+ el("p-me").hidden=name!=="";el("wall-me").hidden=name!=="";if(name===""&&session)renderWall(el("wall-me"),session.user.id);
+ document.querySelectorAll(":is(#meTabs,#personTabs) > button").forEach(function(b){b.classList.toggle("on",b.dataset.p===name)});
+ el("profile").querySelector(".err").textContent="";
+ if(name==="friends")loadFriends();
+ if(name==="inbox")loadInbox();
+}
+function togglePanel(name){openPanel(el("p-"+name).hidden?name:"")} // повторний натиск закриває
+function toggleGear(on){ // меню шестерні
+ var menu=el("gearMenu"),open=on===undefined?menu.hidden:on;
+ menu.hidden=!open;el("gear").setAttribute("aria-expanded",open);
+}
+document.addEventListener("click",function(e){if(!e.target.closest(".me-top"))toggleGear(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")toggleGear(false)});
+function paintPeople(box,users,empty){
+ box.textContent="";
+ if(!users.length){add(box,"p","",empty);return}
+ users.forEach(function(u){
+  var row=add(box,"div","person","");
+  row.style.cursor="pointer";row.onclick=function(){openPerson(u)};
+  var ava=add(row,"button","ava","" );ava.type="button";avatar(ava,u);ava.onclick=function(){openPerson(u)};var who=add(row,"button","who",u.name);who.type="button";who.onclick=function(){openPerson(u)};
+  var action=u.friend?"Прибрати":u.sentRequest?"Скасувати запит":"Додати",b=add(row,"button",u.friend||u.sentRequest?"":"primary",action);b.type="button";b.onclick=function(e){e.stopPropagation();setFriend(u.id,!u.friend&&!u.sentRequest)};
+ });
+}
+function panelError(e){if(e.status===401)dropSession();else el("profile").querySelector(".err").textContent=e.message}
+async function loadFriends(){
+ try{var data=await Promise.all([api("GET","api/friends"),api("GET","api/friend-requests")]);paintRequests(data[1].users);paintPeople(el("friends"),data[0].users,"Друзів поки немає. Знайди людей у розділі «Люди».")}catch(e){panelError(e)}
+}
+function paintRequests(users){var box=el("friendRequests");box.textContent="";if(!users.length){add(box,"p","","Запрошень поки немає.");return}users.forEach(function(u){var row=add(box,"div","person","");var ava=add(row,"button","ava","");ava.type="button";avatar(ava,u);ava.onclick=function(){openPerson(u)};var who=add(row,"button","who",u.name);who.type="button";who.onclick=function(){openPerson(u)};var yes=add(row,"button","primary","Підтвердити");yes.type="button";yes.onclick=function(){answerFriendRequest(u.id,true)};var no=add(row,"button","","Відхилити");no.type="button";no.onclick=function(){answerFriendRequest(u.id,false)}})}
+async function answerFriendRequest(id,accept){try{await api("POST","api/friend-requests",{id:id,accept:accept});await loadFriends();loadMini()}catch(e){panelError(e)}}
+async function loadInbox(){try{var d=await api("GET","api/messages/inbox"),box=el("inboxList");box.textContent="";if(!d.conversations.length){add(box,"p","","Особистих повідомлень поки немає.");return}d.conversations.forEach(function(c){var row=add(box,"div","person","");row.style.cursor="pointer";row.onclick=function(){currentDmId=c.user.id;location.hash="dm="+encodeURIComponent(c.user.id)};var a=add(row,"button","ava","");a.type="button";avatar(a,c.user);a.onclick=function(e){e.stopPropagation();openPerson(c.user)};var info=add(row,"div","who","");add(info,"b","",c.user.name);add(info,"small","",c.last.text);if(c.unread)add(row,"span","badge",String(c.unread));var open=add(row,"button","primary","Відкрити");open.type="button";open.onclick=function(e){e.stopPropagation();currentDmId=c.user.id;location.hash="dm="+encodeURIComponent(c.user.id)}})}catch(e){panelError(e)}}
+var peopleTimer=0,peopleSeq=0;
+function peopleInput(){clearTimeout(peopleTimer);peopleTimer=setTimeout(loadPeople,250)}
+async function loadPeople(){
+ var grid=el("peopleGrid"),err=el("peopleErr");err.textContent="";
+ if(!session){grid.textContent="";el("peopleCount").textContent="0";var box=add(grid,"div","people-empty","");add(box,"p","","Увійди в акаунт, щоб бачити людей і шукати друзів.");var login=add(box,"button","primary","Увійти");login.type="button";login.onclick=function(){go("login")};return}
+ var q=el("peopleQ").value.trim(),seq=++peopleSeq;
+ try{
+  var users=(await api("GET","api/users?q="+encodeURIComponent(q))).users;
+  if(seq!==peopleSeq)return;
+  el("peopleCount").textContent=String(users.length);
+  paintPeopleGrid(grid,users)
+ }catch(e){if(e.status===401){dropSession();loadPeople()}else err.textContent=e.message}
+}
+function paintPeopleGrid(grid,users){
+ grid.textContent="";
+ if(!users.length){var box=add(grid,"div","people-empty","");add(box,"p","",el("peopleQ").value.trim()?"Нікого не знайдено.":"Поки що тут нікого, крім тебе.");return}
+ users.forEach(function(u){
+  var card=add(grid,"div","pcard","");card.onclick=function(){openPerson(u)};
+  var ava=add(card,"button","ava","");ava.type="button";avatar(ava,u);ava.setAttribute("aria-label","Профіль: "+u.name);
+  add(card,"div","pname",u.name).title=u.name;
+  add(card,"div","pstate"+(u.friend?" ok":""),u.friend?"У друзях":u.sentRequest?"Запит надіслано":u.incoming?"Хоче дружити з тобою":"");
+  var row=add(card,"div","pactions","");
+  var view=add(row,"button","","Профіль");view.type="button";view.onclick=function(e){e.stopPropagation();openPerson(u)};
+  var label=u.friend?"Прибрати":u.sentRequest?"Скасувати":u.incoming?"Прийняти":"Додати",act=add(row,"button",u.friend||u.sentRequest?"":"primary",label);act.type="button";
+  act.onclick=function(e){e.stopPropagation();setFriend(u.id,!u.friend&&!u.sentRequest)};
+ })
+}
+async function setFriend(id,on){
+ try{
+  paintPeople(el("friends"),(await api("POST","api/friends",{id:id,add:on})).users,"Друзів поки немає. Знайди людей у розділі «Люди».");
+  if(document.body.dataset.view==="people")loadPeople();
+  loadMini();
+ }catch(e){panelError(e)}
+}
+function logout(){if(session)api("POST","api/logout").catch(function(){});dropSession()}
+async function removeAccount(){
+ if(!confirm("Видалити акаунт назавжди?"))return;
+ var err=el("profile").querySelector(".err");err.textContent="";
+ try{await api("DELETE","api/me");dropSession()}catch(e){if(e.status===401)dropSession();else err.textContent=e.message}
+}
+async function checkSession(){ // якщо акаунт видалили (наприклад, файл), виходимо
+ if(!session||!hasServer)return;
+ var token=session.token;
+ try{var d=await api("GET","api/me");if(session&&session.token===token){session.user=d.user;saveSession();paintAuth()}}
+ catch(e){if(e.status===401&&session&&session.token===token)dropSession()}
+}
+function paintInfo(u){ // блок «Інформація» на головній сторінці профілю
+ var box=el("p-me"),nick=el("myNick");
+ if(nick){nick.textContent=u.name;el("myEmail").textContent=u.email;return}
+ box.textContent="";add(box,"h3","","Інформація");
+ var row=add(box,"div","row","");add(row,"span","k","Нік");
+ var v=add(row,"span","v editable",u.name);v.id="myNick";v.dataset.edit="name";v.tabIndex=0;v.setAttribute("role","button");v.title="Натисни, щоб змінити нік";
+ var row2=add(box,"div","row","");add(row2,"span","k","Пошта");add(row2,"span","v",u.email).id="myEmail";
+}
+function paintBio(box,bio,own){ // «Опис про себе»: у чужих без тексту цього пункту взагалі не видно
+ box.textContent="";
+ if(!bio&&!own){box.hidden=true;return}
+ box.hidden=false;add(box,"span","bio-k","Опис про себе");
+ add(box,"div","bio-t"+(bio?"":" blank"),bio||"Напиши кілька слів про себе…");
+}
+var editing={name:false,bio:false};
+function editField(kind,view){ // редагування на місці, збереження автоматично
+ if(!session||editing[kind]||!view)return;editing[kind]=true;
+ var isName=kind==="name",start=isName?session.user.name:(session.user.bio||"");
+ var wrap=document.createElement("div");wrap.className="edit-wrap";
+ var inp=document.createElement(isName?"input":"textarea");inp.className="edit-field"+(isName?" edit-name":"");
+ inp.value=start;inp.maxLength=isName?60:300;inp.setAttribute("aria-label",isName?"Нік":"Опис про себе");
+ if(isName)inp.type="text";else{inp.rows=3;inp.placeholder="Розкажи кілька слів про себе…"}
+ var note=document.createElement("div");note.className="edit-note";
+ function setNote(t,c){note.textContent=t;note.className="edit-note"+(c?" "+c:"")}
+ setNote("Зміни зберігаються автоматично");
+ wrap.appendChild(inp);wrap.appendChild(note);
+ view.hidden=true;view.parentNode.insertBefore(wrap,view.nextSibling);
+ inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}
+ var last=start,timer=0,chain=Promise.resolve();
+ function value(){return isName?inp.value.replace(/\s+/g," ").trim():inp.value.replace(/\r/g,"").trim()}
+ function save(){
+  chain=chain.then(async function(){
+   var v=value();if(v===last)return;
+   if(isName&&!v){setNote("Нік не може бути порожнім","bad");return}
+   try{var body={};body[kind]=v;var d=await api("POST","api/profile",body);last=v;if(session){session.user=d.user;saveSession();paintAuth()}setNote("Збережено ✓","ok")}
+   catch(e){if(e.status===401){dropSession()}else setNote(e.message,"bad")}
+  });
+  return chain;
+ }
+ inp.addEventListener("input",function(){clearTimeout(timer);setNote("Зберігається…");timer=setTimeout(save,700)});
+ inp.addEventListener("keydown",function(e){if(e.key==="Escape"||(e.key==="Enter"&&(isName||e.ctrlKey||e.metaKey))){e.preventDefault();inp.blur()}});
+ inp.addEventListener("blur",async function(){clearTimeout(timer);await save();wrap.remove();view.hidden=false;editing[kind]=false;if(session)paintAuth()});
+}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".editable");if(t&&session&&!t.hidden)editField(t.dataset.edit,t)});
+document.addEventListener("keydown",function(e){var t=e.target;if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("editable")&&session){e.preventDefault();editField(t.dataset.edit,t)}});
+async function loadMini(){ // маленький блок «Друзі» під фото
+ try{
+  var list=(await api("GET","api/friends")).users,box=el("miniGrid");
+  el("miniFriends").hidden=!list.length;el("miniCount").textContent=list.length||"";box.textContent="";
+  list.slice(0,6).forEach(function(u){
+   var b=add(box,"button","f","");b.type="button";avatar(add(b,"span","ava",""),u);
+   add(b,"span","n",u.name.split(" ")[0]);b.onclick=function(){openPerson(u)};
+  });
+ }catch(e){if(e.status===401)dropSession()}
+}
+var EMOJI_SETS=[
+ ["😀","Смайли","😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 🤥 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 🧐 😕 😟 🙁 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 💩 🤡 👻 👽 🤖"],
+ ["👍","Жести","👍 👎 👌 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✋ 🤚 🖖 👋 🤝 🙏 ✍️ 💪 👏 🙌 👐 🤲 🫶 🫡 🤌 🤏 💅 🙋 🤷 🤦 🙆 🙅 💁 🙇"],
+ ["❤️","Серця","❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 💋 💌 🌹 🌷 🥀 💐 😻 💑 💏"],
+ ["🐶","Тварини","🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🙈 🙉 🙊 🐔 🐧 🐦 🐤 🦆 🦉 🦇 🐺 🐴 🦄 🐝 🦋 🐌 🐞 🐢 🐍 🐙 🐬 🐳 🐟 🦈"],
+ ["🍕","Їжа","🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🍆 🥕 🌽 🥔 🍞 🧀 🍳 🥞 🥓 🍔 🍟 🍕 🌭 🌮 🍝 🍜 🍣 🍦 🍩 🍪 🎂 🍰 🍫 🍬 ☕ 🍵 🍺 🍷"],
+ ["🎮","Активності","⚽ 🏀 🏈 ⚾ 🎾 🏐 🏓 🥊 🎮 🎲 🎯 🎳 🎸 🎹 🎧 🎤 🎬 🎨 📷 🚗 🚀 ✈️ 🚲 🏠 🌍 ⭐ 🌟 ✨ 🔥 ⚡ 🌈 ☀️ 🌙 ❄️ 🎉 🎊 🎁 🏆 💎"],
+ ["💡","Символи","✅ ❌ ❓ ❗ 💯 💬 💭 💤 🔔 🔒 🔑 💡 💻 📱 💾 📎 📌 ✏️ 📝 📖 ⏰ ➕ ➖ ➡️ ⬅️ ⬆️ ⬇️ 🆗 🆕 ♻️ ⚠️ 🇺🇦"]
+],emojiPop=null,emojiTarget=null,emojiBtn=null,emojiSet=0;
+function buildEmoji(){
+ emojiPop=add(document.body,"div","emoji-pop","");emojiPop.hidden=true;emojiPop.setAttribute("role","dialog");emojiPop.setAttribute("aria-label","Смайлики");
+ emojiPop.onmousedown=function(e){e.preventDefault()}; // щоб поле вводу не втрачало фокус
+ var tabs=add(emojiPop,"div","emoji-tabs",""),cap=add(emojiPop,"div","emoji-cap",""),grid=add(emojiPop,"div","emoji-grid","");
+ function paint(i){
+  emojiSet=i;cap.textContent=EMOJI_SETS[i][1];grid.textContent="";grid.scrollTop=0;
+  Array.prototype.forEach.call(tabs.children,function(b,n){b.classList.toggle("on",n===i)});
+  EMOJI_SETS[i][2].split(" ").forEach(function(ch){var b=add(grid,"button","",ch);b.type="button";b.onclick=function(){insertEmoji(ch)}});
+ }
+ EMOJI_SETS.forEach(function(set,i){var t=add(tabs,"button","",set[0]);t.type="button";t.title=set[1];t.setAttribute("aria-label",set[1]);t.onclick=function(){paint(i)}});
+ paint(0);
+}
+function attachEmoji(btn,ta){btn.type="button";btn.onclick=function(e){e.stopPropagation();toggleEmoji(btn,ta)}}
+function toggleEmoji(btn,ta){
+ if(!emojiPop)buildEmoji();
+ if(!emojiPop.hidden&&emojiBtn===btn){closeEmoji();return}
+ emojiTarget=ta;emojiBtn=btn;emojiPop.hidden=false;placeEmoji();
+}
+function placeEmoji(){
+ if(!emojiPop||emojiPop.hidden||!emojiBtn)return;
+ var r=emojiBtn.getBoundingClientRect(),w=emojiPop.offsetWidth,hgt=emojiPop.offsetHeight,
+  left=Math.max(8,Math.min(r.left,window.innerWidth-w-8)),top=r.top-hgt-8;
+ if(top<8)top=Math.min(r.bottom+8,window.innerHeight-hgt-8);
+ emojiPop.style.left=left+"px";emojiPop.style.top=Math.max(8,top)+"px";
+}
+function closeEmoji(){if(emojiPop)emojiPop.hidden=true;emojiTarget=null;emojiBtn=null}
+function insertEmoji(ch){
+ var ta=emojiTarget;if(!ta)return;
+ var max=ta.maxLength>0?ta.maxLength:1e9;if(ta.value.length+ch.length>max)return;
+ var a=ta.selectionStart==null?ta.value.length:ta.selectionStart,b=ta.selectionEnd==null?a:ta.selectionEnd;
+ ta.value=ta.value.slice(0,a)+ch+ta.value.slice(b);
+ var p=a+ch.length;if(!window.matchMedia("(hover:none)").matches)ta.focus();
+ try{ta.setSelectionRange(p,p)}catch(e){}
+ ta.dispatchEvent(new Event("input",{bubbles:true}));
+}
+document.addEventListener("click",function(e){if(emojiPop&&!emojiPop.hidden&&!emojiPop.contains(e.target))closeEmoji()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeEmoji()});
+window.addEventListener("scroll",placeEmoji);window.addEventListener("resize",placeEmoji);
+document.querySelectorAll("[data-emoji-for]").forEach(function(b){attachEmoji(b,el(b.dataset.emojiFor))});
+async function renderWall(box,pageId){ // стіна: форма нового посту + список постів
+ box.textContent="";box.dataset.page=pageId;
+ add(box,"h3","","Стіна");
+ var own=!!session&&session.user.id===pageId;
+ if(session){
+  var form=add(box,"form","wall-form",""),ta=add(form,"textarea","","");
+  ta.rows=2;ta.maxLength=1000;ta.placeholder=own?"Що нового?":"Написати на стіні…";ta.setAttribute("aria-label","Новий пост");
+  var chips=add(form,"div","attach-bar","");chips.hidden=true;
+  var bar=add(form,"div","wall-bar",""),clip=add(bar,"button","clip-btn",""),att=attachControl(clip,chips);clip.title="Прикріпити файл";clip.setAttribute("aria-label","Прикріпити файл");
+  var em=add(bar,"button","emoji-btn","😊");em.title="Смайлики";em.setAttribute("aria-label","Смайлики");attachEmoji(em,ta);
+  var cnt=add(bar,"span","count","0 / 1000"),send=add(bar,"button","primary","Опублікувати"),err=add(form,"div","err","");err.setAttribute("role","alert");
+  ta.addEventListener("input",function(){cnt.textContent=ta.value.length+" / 1000"});
+  form.onsubmit=async function(e){
+   e.preventDefault();var text=ta.value.trim(),file=att.file;if(!text&&!file)return;
+   if(att.busy){err.textContent="Зачекай, файл ще завантажується.";return}
+   send.disabled=true;err.textContent="";
+   try{await api("POST","api/posts",{id:pageId,text:text,file:file?file.id:""});closeEmoji();await renderWall(box,pageId)}
+   catch(x){if(x.status===401){dropSession()}else{err.textContent=x.message;send.disabled=false}}
+  };
+ }else{
+  var note=add(box,"p","notice","Увійди, щоб писати пости. ");var lb=add(note,"button","link","Увійти");lb.type="button";lb.onclick=function(){go("login")};
+ }
+ var list=add(box,"div","wall-list","");
+ try{
+  var d=await api("GET","api/posts?id="+encodeURIComponent(pageId));
+  if(box.dataset.page!==pageId)return;
+  if(!d.posts.length){add(list,"p","notice",own?"Постів поки немає. Напиши перший!":"Постів поки немає.");return}
+  d.posts.forEach(function(p){
+   var post=add(list,"article","post",""),head=add(post,"div","post-head","");
+   var u={id:p.uid,name:p.name||"Видалений акаунт",color:p.color,photo:p.photo},a=add(head,"button","ava","");a.type="button";avatar(a,u);
+   var meta=add(head,"div","",""),who=add(meta,"button","who",u.name);who.type="button";
+   if(p.name){a.onclick=function(){openPerson(u)};who.onclick=function(){openPerson(u)}}
+   var t=add(meta,"time","",new Date(p.ts).toLocaleString("uk-UA",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}));
+   if(p.canDelete){
+    var del=add(head,"button","del","✕");del.type="button";del.title="Видалити пост";del.setAttribute("aria-label","Видалити пост");
+    del.onclick=async function(){if(!confirm("Видалити цей пост?"))return;try{await api("POST","api/posts",{delete:p.id});renderWall(box,pageId)}catch(x){alert(x.message)}};
+   }
+   renderFile(post,p.file);
+   if(p.text)add(post,"div","post-text",p.text);
+  });
+ }catch(x){add(list,"p","notice",x.message)}
+}
+var CLIP='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>',MAX_UPLOAD=25*1024*1024;
+function fmtSize(n){return n<1024?n+" Б":n<1048576?Math.round(n/1024)+" КБ":(n/1048576).toFixed(1)+" МБ"}
+function kindIcon(k){return k==="image"?"🖼":k==="video"?"🎬":k==="audio"?"🎵":"📎"}
+function guessKind(f){var t=f.type||"",n=f.name.toLowerCase();return /^image\/(jpeg|png|gif|webp|bmp)$/.test(t)?"image":/^video\//.test(t)?"video":/^audio\//.test(t)?"audio":"file"}
+function uploadFile(file,onProgress,onXhr){ // сирі байти файлу, з індикатором завантаження
+ return new Promise(function(resolve,reject){
+  var x=new XMLHttpRequest();if(onXhr)onXhr(x);
+  x.open("POST","api/upload?name="+encodeURIComponent(file.name));
+  x.setRequestHeader("Authorization","Bearer "+session.token);x.setRequestHeader("Content-Type","application/octet-stream");
+  x.upload.onprogress=function(e){if(e.lengthComputable)onProgress(e.loaded/e.total)};
+  x.onload=function(){var d={};try{d=JSON.parse(x.responseText)}catch(e){}if(x.status>=200&&x.status<300&&d.file)resolve(d.file);else reject(new Error(d.error||"Не вдалося завантажити файл."))};
+  x.onerror=function(){reject(new Error("Не вдалося завантажити файл. Перевір зв’язок із сервером."))};
+  x.onabort=function(){reject(new Error("abort"))};
+  x.send(file);
+ });
+}
+function attachControl(btn,bar){ // кнопка-скріпка: вибір файлу, завантаження, прев'ю з ✕
+ btn.type="button";btn.innerHTML=CLIP;
+ var input=document.createElement("input");input.type="file";input.hidden=true;btn.parentNode.appendChild(input);
+ var ctl={file:null,busy:false,clear:clear},seq=0,xhr=null;
+ function clear(){seq++;if(xhr){try{xhr.abort()}catch(e){}xhr=null}ctl.file=null;ctl.busy=false;bar.textContent="";bar.hidden=true}
+ btn.onclick=function(e){e.stopPropagation();if(!session){go("login");return}input.click()};
+ input.onchange=async function(){
+  var f=input.files[0];input.value="";if(!f)return;
+  clear();var my=seq;
+  var chip=add(bar,"div","attach-chip",""),ic=add(chip,"span","ic",kindIcon(guessKind(f)));
+  add(chip,"span","nm",f.name).title=f.name;var sz=add(chip,"span","sz",fmtSize(f.size)),x=add(chip,"button","x","✕");
+  x.type="button";x.setAttribute("aria-label","Прибрати файл");x.onclick=clear;
+  var prog=add(chip,"i","prog","");bar.hidden=false;
+  if(!f.size){chip.classList.add("bad");sz.textContent="файл порожній";return}
+  if(f.size>MAX_UPLOAD){chip.classList.add("bad");sz.textContent="завеликий, максимум "+Math.round(MAX_UPLOAD/1048576)+" МБ";return}
+  ctl.busy=true;
+  try{
+   var meta=await uploadFile(f,function(p){prog.style.width=Math.round(p*100)+"%"},function(r){xhr=r});
+   if(my!==seq)return;
+   ctl.file=meta;prog.style.width="100%";chip.classList.add("done");ic.textContent=kindIcon(meta.kind);
+  }catch(e){
+   if(my!==seq)return;
+   chip.classList.add("bad");sz.textContent=e.message;
+  }
+  ctl.busy=false;xhr=null;
+ };
+ return ctl;
+}
+function renderFile(parent,f){ // показ вкладення: фото, відео, аудіо або картка файлу
+ if(!f)return;var url="files/"+encodeURIComponent(f.id);
+ if(f.kind==="image"){
+  var a=add(parent,"a","att att-img","");a.href=url;a.target="_blank";a.rel="noopener";a.title=f.name;
+  var img=add(a,"img","","");img.src=url;img.alt=f.name;img.loading="lazy";
+ }else if(f.kind==="video"){
+  var v=add(parent,"video","att","");v.controls=true;v.preload="metadata";v.setAttribute("playsinline","");v.src=url;
+ }else if(f.kind==="audio"){
+  var w=add(parent,"div","att-aud","");add(w,"small","",f.name).title=f.name;var au=add(w,"audio","att","");au.controls=true;au.preload="metadata";au.src=url;
+ }else{
+  var l=add(parent,"a","att att-file","");l.href=url+"?dl=1";l.setAttribute("download",f.name);
+  add(l,"span","ic","📎");var t=add(l,"span","t","");add(t,"b","",f.name).title=f.name;add(t,"small","",fmtSize(f.size)+" · завантажити");
+ }
+}
+var attMsg=attachControl(el("clipMsg"),el("attMsg")),attDm=attachControl(el("clipDm"),el("attDm")),dmKey="",dmSig="",dmSeq=0;
+function showFriendsPanel(){openPanel("friends");var p=el("p-friends");if(p&&p.scrollIntoView)p.scrollIntoView({behavior:"smooth",block:"start"})}
+function showPersonFriends(){openPersonPanel("friends");var p=el("pp-friends");if(p&&p.scrollIntoView)p.scrollIntoView({behavior:"smooth",block:"start"})}
+var acctTimer=0;
+function paintAcct(){ // віконечко над емблемою «Акаунт»: профіль або вхід
+ var pop=el("acctPop");pop.textContent="";var card=add(pop,"div","acct-card","");
+ if(session){
+  var who=add(card,"div","who",""),a=add(who,"span","ava","");avatar(a,session.user);
+  var t=add(who,"div","","");add(t,"b","",session.user.name);add(t,"span","sub",session.user.email);
+  var st=add(card,"span","status","");paintStatus(st,true,isMobile()?"mobile":"desktop");
+  var me=add(card,"button","primary","Моя сторінка");me.type="button";me.onclick=function(){hideAcct(0);go("login")};
+  var out=add(card,"button","","Вийти з акаунту");out.type="button";out.onclick=function(){hideAcct(0);logout()};
+ }else{
+  add(card,"b","","Ви не увійшли");
+  add(card,"p","","Увійди або створи акаунт, щоб писати в чаті, додавати друзів і ділитися файлами.");
+  var inb=add(card,"button","primary","Вхід в акаунт");inb.type="button";inb.onclick=function(){hideAcct(0);go("login")};
+ }
+}
+function showAcct(){clearTimeout(acctTimer);if(el("acctPop").hidden||!el("acctPop").firstChild)paintAcct();el("acctPop").hidden=false}
+function hideAcct(d){clearTimeout(acctTimer);if(d===0){el("acctPop").hidden=true;return}acctTimer=setTimeout(function(){el("acctPop").hidden=true},d||180)}
+if(window.matchMedia&&matchMedia("(hover:hover)").matches){ // на телефоні немає наведення: там просто відкривається акаунт
+ var acctBtn=document.querySelector(".brand .acct"),acctPop=el("acctPop");
+ acctBtn.addEventListener("mouseenter",showAcct);acctBtn.addEventListener("focus",showAcct);
+ acctBtn.addEventListener("mouseleave",function(){hideAcct()});acctBtn.addEventListener("blur",function(){hideAcct(250)});
+ acctPop.addEventListener("mouseenter",function(){clearTimeout(acctTimer)});acctPop.addEventListener("mouseleave",function(){hideAcct()});
+ acctPop.addEventListener("focusin",function(){clearTimeout(acctTimer)});acctPop.addEventListener("focusout",function(){hideAcct(250)});
+ acctBtn.addEventListener("click",function(){hideAcct(0)});
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")hideAcct(0)});
+function paintAuth(){
+ el("profile").hidden=!session;el("forms").hidden=!!session;
+ el("profile").parentNode.classList.toggle("wide",!!session);
+ if(session){avatar(el("myAva"),session.user);el("photoHint").textContent=session.user.photo?"Замінити фото":"Додати фото";el("myName").textContent=session.user.name;paintStatus(el("myStatus"),true,isMobile()?"mobile":"desktop");if(window.pingOnline&&window.pingedFor!==session.token){window.pingedFor=session.token;pingOnline()}paintInfo(session.user);if(!editing.bio)paintBio(el("myBio"),session.user.bio,true);loadMini();if(el("wall-me").dataset.page!==session.user.id)renderWall(el("wall-me"),session.user.id)}
+ else{el("miniFriends").hidden=true;render()}
+ el("sendForm").hidden=!session;el("locked").hidden=!!session;el("sendErr").textContent="";
+ paintChat();
+}
+function paintChat(){
+ var box=el("msgs"),top=box.scrollTop,atEnd=box.scrollHeight-top-box.clientHeight<60;
+ box.textContent="";
+ if(!chatData.length){
+  add(box,"div","empty",!hasServer?"Чат працює, коли запущений server.py.":chatState==="error"?"Немає з’єднання з чатом.":chatState==="loading"?"Завантаження…":"Повідомлень поки немає. Напиши перше!");
+  return;
+ }
+ var day="";
+ chatData.forEach(function(m){
+  var t=new Date(m.ts),d=t.toLocaleDateString("uk-UA",{day:"numeric",month:"long"});
+  if(d!==day){day=d;add(box,"div","day",d)}
+  var mine=!!session&&m.id===session.user.id,row=add(box,"div","msg-row"+(mine?" me":""),""),name=m.name||"Видалений акаунт";
+  if(!mine)chatAvatar(row,m);
+  var b=add(row,"div","bubble","");
+  if(!mine){var author=add(b,"button","author-link",name);author.type="button";author.style.setProperty("--h",HUES[m.color]===undefined?220:HUES[m.color]);author.onclick=function(){openPerson({id:m.id})}}
+  renderFile(b,m.file);
+  if(m.text)add(b,"span","",m.text);
+  add(b,"time","",t.toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"}));
+  if(mine)chatAvatar(row,m);
+ });
+ box.scrollTop=atEnd?box.scrollHeight:top;
+}
+function chatAvatar(row,m){ // натиск на кружок відкриває профіль
+ var u={id:m.id,color:m.color,photo:m.photo,name:m.name},a=add(row,m.name?"button":"span","ava","");
+ avatar(a,u);
+ if(m.name){a.type="button";a.setAttribute("aria-label","Профіль: "+m.name);a.onclick=function(){openPerson(u)}}
+}
+var shownPerson="";
+async function openPerson(u){
+ if(session&&u.id===session.user.id){openPanel("");go("login");return}
+ if(!/^#(user=|personPage)/.test(location.hash))personReturnHash=location.hash||"#chat";
+ currentPersonId=u.id;location.hash="user="+encodeURIComponent(u.id);
+}
+function returnFromPerson(){location.hash=personReturnHash||"#chat"}
+async function loadPersonPage(id){
+ try{
+  var d=await api("GET","api/user?id="+encodeURIComponent(id)),u=d.user,own=!!session&&u.id===session.user.id;
+  avatar(el("pageAva"),u);el("pageName").textContent=u.name;paintStatus(el("pageStatus"),!!u.online,u.device);paintBio(el("pageBio"),u.bio,false);el("pageErr").textContent="";openPersonPanel("");renderWall(el("wall-pp"),u.id);
+  var info=el("pp-me");info.textContent="";add(info,"h3","","Інформація");
+  var row=add(info,"div","row","");add(row,"span","k","Нік");add(row,"span","v",u.name);
+  document.querySelector("#personPage .person-actions").hidden=own;
+  el("pageMessage").onclick=function(){if(!session){go("login");return}currentDmId=u.id;location.hash="dm="+encodeURIComponent(u.id)};
+  var fb=el("pageFriend");fb.disabled=false;
+  function paintFb(){fb.className=u.friend||u.sentRequest?"":"primary";fb.textContent=!session?"Увійти, щоб додати друга":u.friend?"✓ У друзях (прибрати)":u.sentRequest?"Запит надіслано (скасувати)":"Додати в друзі"}
+  paintFb();
+  fb.onclick=async function(){
+   if(!session){go("login");return}
+   fb.disabled=true;
+   try{var r=await api("POST","api/friends",{id:u.id,add:!u.friend&&!u.sentRequest});u.friend=!!r.accepted;u.sentRequest=!!r.sentRequest;paintFb();if(!el("p-friends").hidden)loadFriends();loadMini();updateUnread()}
+   catch(e){el("pageErr").textContent=e.message}
+   finally{fb.disabled=false}
+  };
+  paintPersonFriends(d.friends||[])
+ }catch(e){el("pageName").textContent=e.message}
+}
+function openPersonPanel(name){
+ ["friends","games"].forEach(function(p){el("pp-"+p).hidden=p!==name});
+ el("pp-me").hidden=name!=="";el("wall-pp").hidden=name!=="";
+ document.querySelectorAll("#personTabs > button").forEach(function(b){b.classList.toggle("on",b.dataset.pp===name)});
+}
+function togglePersonPanel(name){openPersonPanel(el("pp-"+name).hidden?name:"")}
+function paintPersonFriends(users){
+ var box=el("pageFriends"),grid=el("pageMiniGrid");box.textContent="";grid.textContent="";
+ el("pageFriendCount").textContent=users.length?"("+users.length+")":"";
+ el("pageMiniCount").textContent=users.length||"";el("pageMini").hidden=!users.length;
+ if(!users.length){add(box,"p","","Друзів поки немає.")}
+ users.forEach(function(u){
+  var row=add(box,"div","person","");row.style.cursor="pointer";row.onclick=function(){openPerson(u)};
+  var a=add(row,"button","ava","");a.type="button";avatar(a,u);a.onclick=function(e){e.stopPropagation();openPerson(u)};
+  var w=add(row,"button","who",u.name);w.type="button";w.onclick=function(e){e.stopPropagation();openPerson(u)};
+ });
+ users.slice(0,6).forEach(function(u){
+  var b=add(grid,"button","f","");b.type="button";avatar(add(b,"span","ava",""),u);
+  add(b,"span","n",u.name.split(" ")[0]);b.onclick=function(){openPerson(u)};
+ });
+}
+function paintPerson(u){
+ avatar(el("personAva"),u);el("personName").textContent=u.name;el("personErr").textContent="";
+ var b=el("personAction"),mine=!!session&&u.id===session.user.id;
+ b.disabled=!!session&&!mine&&u.friend===undefined;
+ b.textContent=!session?"Увійти, щоб додати друга":mine?"Відкрити мій профіль":u.friend?"✓ У друзях (прибрати)":"Додати друга";
+ b.onclick=async function(){
+  if(!session||mine){closePerson();go("login");return}
+  b.disabled=true;
+  try{await api("POST","api/friends",{id:u.id,add:!u.friend});u.friend=!u.friend;if(shownPerson===u.id)paintPerson(u);if(!el("p-friends").hidden)loadFriends();loadMini()}
+  catch(e){if(e.status===401){dropSession()}else{el("personErr").textContent=e.message;b.disabled=false}}
+ };
+}
+function closePerson(){shownPerson="";el("person").classList.remove("on")}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closePerson()});
+async function loadChat(){
+ try{
+  var d=await api("GET","api/chat"),seen=JSON.stringify(d.messages);
+  if(seen===chatSeen&&!chatState)return;
+  chatSeen=seen;chatData=d.messages;chatState="";paintChat();
+ }catch(e){if(chatState!=="error"){chatState="error";paintChat()}}
+}
+function openChat(){ // поки відкрита вкладка «Чат», перевіряємо нові повідомлення
+ if(chatTimer||!hasServer)return;
+ if(!chatData.length)chatState="loading";
+ loadChat();chatTimer=setInterval(loadChat,2500);
+}
+function closeChat(){clearInterval(chatTimer);chatTimer=0}
+async function updateUnread(){if(!session)return;try{var data=await Promise.all([api("GET","api/messages/unread"),api("GET","api/friend-requests")]),count=data[0].count,requests=data[1].users.length;["msgBadge","inboxBadge"].forEach(function(id){el(id).textContent=count;el(id).hidden=!count});el("friendBadge").textContent=requests;el("friendBadge").hidden=!requests}catch(e){}}
+async function loadPrivate(scroll){
+ if(!session||!currentDmId)return;
+ try{
+  var my=++dmSeq,id=currentDmId,d=await api("GET","api/messages?id="+encodeURIComponent(id));
+  if(my!==dmSeq||id!==currentDmId)return; // є свіжіший запит або відкрили іншу розмову
+  if(dmKey!==id){dmKey=id;dmSig="";attDm.clear()}
+  var sig=JSON.stringify(d.messages);
+  if(sig===dmSig&&!scroll){updateUnread();return}
+  var u=(await api("GET","api/user?id="+encodeURIComponent(id))).user;
+  if(my!==dmSeq||id!==currentDmId)return;
+  dmSig=sig;
+  var box=el("dmMsgs");box.textContent="";
+  avatar(el("dmAva"),u);el("dmAva").onclick=function(){openPerson(u)};el("dmName").textContent=u.name;
+  d.messages.forEach(function(m){
+   var mine=m.from===session.user.id,row=add(box,"div","msg-row"+(mine?" me":""),""),who=mine?session.user:u,a=add(row,"button","ava","");
+   a.type="button";avatar(a,who);a.setAttribute("aria-label","Профіль: "+who.name);a.onclick=function(){openPerson(who)};
+   var b=add(row,"div","bubble","");renderFile(b,m.file);if(m.text)add(b,"span","",m.text);
+   add(b,"time","",new Date(m.ts).toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"}));if(mine)row.appendChild(a);
+  });
+  if(scroll)box.scrollTop=box.scrollHeight;updateUnread();
+ }catch(e){}
+}
+async function sendPrivate(){
+ var i=el("dmInput"),text=i.value.trim(),file=attDm.file;
+ if((!text&&!file)||!session||attDm.busy)return;
+ try{await api("POST","api/messages?id="+encodeURIComponent(currentDmId),{text:text,file:file?file.id:""});attDm.clear();i.value="";await loadPrivate(true)}catch(e){}
+}
+function onView(v){
+ document.body.dataset.view=v;
+ clearInterval(dmTimer);dmTimer=0;
+ if(v!=="login"){showReg(false);toggleGear(false)}
+ if(v==="login"||v==="chat"||v==="dm")checkSession();
+ if(v==="people")checkSession().then(loadPeople);
+ if(v!=="chat"){closeChat();closePerson();if(v==="dm"){loadPrivate(true);dmTimer=setInterval(function(){loadPrivate(false)},2500)}return}
+ openChat();paintChat();el("msgs").scrollTop=el("msgs").scrollHeight;
+}
+function grow(){var i=el("msg");i.style.height="auto";if(i.value)i.style.height=i.scrollHeight+2+"px"}
+async function sendMsg(){
+ var input=el("msg"),text=input.value.trim(),file=attMsg.file;
+ if((!text&&!file)||!session||sending)return;
+ if(attMsg.busy){el("sendErr").textContent="Зачекай, файл ще завантажується.";return}
+ sending=true;el("sendErr").textContent="";
+ try{
+  await api("POST","api/chat",{text:text,file:file?file.id:""});
+  attMsg.clear();
+  if(input.value.trim()===text){input.value="";grow()}
+  await loadChat();el("msgs").scrollTop=el("msgs").scrollHeight;
+ }catch(e){
+  if(e.status===401){dropSession();go("login")}else el("sendErr").textContent=e.message;
+ }
+ sending=false;
+}
+el("msg").addEventListener("input",grow);
+el("msg").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendMsg()}});
+el("photo").addEventListener("change",function(){readPhoto(this.files[0])});
+el("myPhoto").addEventListener("change",function(){changePhoto(this)});
+["first","last"].forEach(function(n){el("regForm").elements[n].addEventListener("input",paintPicker)});
+COLORS.forEach(function(c,i){
+ var b=add(el("swatches"),"button","","");b.type="button";b.className="swatch";b.setAttribute("aria-label","Колір "+(i+1));
+ b.style.background="linear-gradient("+c[0]+","+c[1]+")";
+ b.onclick=function(){newColor=i;newPhoto="";el("photo").value="";paintPicker()};
+});
+resetPicker();
+try{session=JSON.parse(sessionStorage.getItem(SKEY)||localStorage.getItem(SKEY)||"null")}catch(e){}
+if(!session||!session.token||!session.user)session=null;
+if(!hasServer){session=null;el("setupNote").hidden=false;document.querySelectorAll("#forms button.primary").forEach(function(b){b.disabled=true})}
+paintAuth();openPanel("");
+if(session){updateUnread();unreadTimer=setInterval(updateUnread,5000)}
+window.addEventListener("hashchange",show);show();render();renderNews();syncTheme();
+</script>
+</body>
+</html>

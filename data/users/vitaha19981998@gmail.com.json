@@ -1,0 +1,14 @@
+{
+  "email": "vitaha19981998@gmail.com",
+  "name": "Віталій Мельничук",
+  "created": "2026-12-11 20:19",
+  "color": 5,
+  "id": "4138288fa66ca9c0",
+  "salt": "bf30a405a1319ade0ac67aaeca29d96a",
+  "password_hash": "843bd698f19afda2ec1502b75d7812151115bc7b12400af9aef11d777e5aa37e",
+  "photo": "",
+  "friends": [
+    "e05a1b8beb5c1c5d"
+  ],
+  "friend_requests": []
+}

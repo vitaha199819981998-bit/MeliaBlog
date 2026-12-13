@@ -1,0 +1,50 @@
+[
+  {
+    "from": "89ed696082397d32",
+    "to": "56b441b05269ed7d",
+    "text": "11",
+    "ts": 1797012036901,
+    "read": false
+  },
+  {
+    "from": "595dd5839a6b1b26",
+    "to": "56b441b05269ed7d",
+    "text": "привітик як ти",
+    "ts": 1797012621792,
+    "read": false
+  },
+  {
+    "from": "4138288fa66ca9c0",
+    "to": "e05a1b8beb5c1c5d",
+    "text": "привітик",
+    "ts": 1797013171930,
+    "read": true
+  },
+  {
+    "from": "e05a1b8beb5c1c5d",
+    "to": "4138288fa66ca9c0",
+    "text": "2",
+    "ts": 1797013222740,
+    "read": false
+  },
+  {
+    "from": "e05a1b8beb5c1c5d",
+    "to": "4138288fa66ca9c0",
+    "text": "3",
+    "ts": 1797013258511,
+    "read": false
+  },
+  {
+    "from": "e05a1b8beb5c1c5d",
+    "to": "4138288fa66ca9c0",
+    "text": "",
+    "ts": 1797154510962,
+    "read": false,
+    "file": {
+      "id": "f4c3a404d484e8856b967da3",
+      "name": "photo_2026-10-17_10-40-05.jpg",
+      "kind": "image",
+      "size": 39448
+    }
+  }
+]
